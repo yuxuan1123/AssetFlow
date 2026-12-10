@@ -1,0 +1,186 @@
+
+> asset-stock@1.0.0 dev
+> vue-cli-service serve
+
+ INFO  Starting development server...
+ DONE  Compiled successfully in 17848ms11:35:38
+
+
+  App running at:
+  - Local:   http://localhost:8080/ 
+  - Network: http://172.17.174.5:8080/
+
+  Note that the development build is not optimized.
+  To create a production build, run npm run build.
+
+ ERROR  Failed to compile with 2 errors12:57:23
+
+ error  in ./node_modules/view-design/dist/iview.js
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\view-design\dist\iview.js'
+
+
+ @ ./src/main.js 2:0-33 22:8-14
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ error  in (webpack)-dev-server/client/clients/SockJSClient.js
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\webpack-dev-server\client\clients\SockJSClient.js'
+
+
+ @ (webpack)-dev-server/client/socket.js 15:0-33
+ @ (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ WAIT  Compiling...12:57:23
+
+ ERROR  Failed to compile with 2 errors12:57:25
+
+ error  in ./node_modules/view-design/dist/iview.js
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\view-design\dist\iview.js'
+
+
+ @ ./src/main.js 2:0-33 22:8-14
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ error  in (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\webpack-dev-server\client\index.js'
+
+
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ WAIT  Compiling...12:57:25
+
+ ERROR  Failed to compile with 3 errors12:57:26
+
+ error  in ./node_modules/view-design/dist/styles/iview.css
+
+Syntax Error: Error: ENOENT: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\view-design\dist\styles\iview.css'
+
+
+ @ ./node_modules/view-design/dist/styles/iview.css 4:14-143 15:3-20:5 16:22-151
+ @ ./src/main.js
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ error  in ./node_modules/view-design/dist/iview.js
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\view-design\dist\iview.js'
+
+
+ @ ./src/main.js 2:0-33 22:8-14
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ error  in (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\webpack-dev-server\client\index.js'
+
+
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ WAIT  Compiling...12:57:33
+
+ ERROR  Failed to compile with 2 errors12:57:38
+
+ error  in ./node_modules/view-design/dist/styles/iview.css
+
+Syntax Error: Error: ENOENT: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\view-design\dist\styles\iview.css'
+
+
+ @ ./node_modules/view-design/dist/styles/iview.css 4:14-143 15:3-20:5 16:22-151
+ @ ./src/main.js
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ error  in (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\webpack-dev-server\client\index.js'
+
+
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ WAIT  Compiling...12:57:38
+
+ ERROR  Failed to compile with 1 error12:57:40
+
+ error  in (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\webpack-dev-server\client\index.js'
+
+
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ ERROR  Failed to compile with 2 errors12:58:08
+
+ error  in ./node_modules/view-design/dist/iview.js
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\view-design\dist\iview.js'
+
+
+ @ ./src/main.js 2:0-33 22:8-14
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ error  in (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\webpack-dev-server\client\index.js'
+
+
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ ERROR  Failed to compile with 3 errors12:58:10
+
+ error  in ./node_modules/view-design/dist/styles/iview.css
+
+Syntax Error: Error: ENOENT: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\view-design\dist\styles\iview.css'
+
+
+ @ ./node_modules/view-design/dist/styles/iview.css 4:14-143 15:3-20:5 16:22-151
+ @ ./src/main.js
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ error  in ./node_modules/view-design/dist/iview.js
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\view-design\dist\iview.js'
+
+
+ @ ./src/main.js 2:0-33 22:8-14
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ error  in (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\webpack-dev-server\client\index.js'
+
+
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ WAIT  Compiling...12:58:17
+
+ ERROR  Failed to compile with 2 errors12:58:20
+
+ error  in ./node_modules/view-design/dist/styles/iview.css
+
+Syntax Error: Error: ENOENT: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\view-design\dist\styles\iview.css'
+
+
+ @ ./node_modules/view-design/dist/styles/iview.css 4:14-143 15:3-20:5 16:22-151
+ @ ./src/main.js
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ error  in (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\webpack-dev-server\client\index.js'
+
+
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
+ WAIT  Compiling...12:58:20
+
+ ERROR  Failed to compile with 1 error12:58:21
+
+ error  in (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node
+
+Syntax Error: no such file or directory, open 'E:\Project\asset-stock\front\node_modules\webpack-dev-server\client\index.js'
+
+
+ @ multi (webpack)-dev-server/client?http://172.17.174.5:8080&sockPath=/sockjs-node (webpack)/hot/dev-server.js ./src/main.js
+
