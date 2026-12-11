@@ -3,7 +3,7 @@
     <add v-if="currView=='add'" @close="currView='index'" @submited="submited" />
     <edit v-if="currView=='edit'" @close="currView='index'" @submited="submited" :data="formData" />
     <Card v-show="currView=='index'">
-        <Row <% if(searchSize>0){ %>v-show="openSearch"<% } %> @keydown.enter.native="handleSearch">
+        <Row <% if(searchSize>0){ %>v-show="openSearch"<% } %> @keydown.enter="handleSearch">
           <Form ref="searchForm" :model="searchForm" inline :label-width="0">
           <Form-item
               ref="searchForm"
@@ -351,19 +351,15 @@ export default {
             h(
               "Button",
               {
-                props: {
-                  type: "primary",
-                  size: "small",
-                  icon: "ios-create-outline",
-                  ghost: true
-                },
+                type: "primary",
+                size: "small",
+                icon: "ios-create-outline",
+                ghost: true,
                 style: {
                   marginRight: "5px"
                 },
-                on: {
-                  click: () => {
-                    this.edit(params.row);
-                  }
+                onClick: () => {
+                  this.edit(params.row);
                 }
               },
               "编辑"
@@ -371,16 +367,12 @@ export default {
             h(
               "Button",
               {
-                props: {
-                  type: "error",
-                  size: "small",
-                  icon: "md-trash",
-                  ghost: true
-                },
-                on: {
-                  click: () => {
-                    this.remove(params.row);
-                  }
+                type: "error",
+                size: "small",
+                icon: "md-trash",
+                ghost: true,
+                onClick: () => {
+                  this.remove(params.row);
                 }
               },
               "删除"

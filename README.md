@@ -155,10 +155,10 @@ public Result<IPage<AssetsType>> getByPage(@ModelAttribute AssetsType assetsType
             qw.eq("nature", "耗材");
         }
     }
-    if(!ZwzNullUtils.isNull(assetsType.getNature())) {
+    if(!ZyhNullUtils.isNull(assetsType.getNature())) {
         qw.eq("nature", assetsType.getNature());
     }
-    if(!ZwzNullUtils.isNull(assetsType.getAssetName())) {
+    if(!ZyhNullUtils.isNull(assetsType.getAssetName())) {
         qw.like("asset_name", assetsType.getAssetName());
     }
     return new ResultUtil<IPage<AssetsType>>().setData(iAssetsTypeService.page(PageUtil.initMpPage(page),qw));
@@ -286,7 +286,7 @@ public Result<WarehouseOut> insert(WarehouseOut warehouseOut){
     if(!saveFlag) {
         return ResultUtil.error("手慢啦!库存不足!");
     }
-    if(ZwzNullUtils.isNull(warehouseOut.getRecipientsId())) {
+    if(ZyhNullUtils.isNull(warehouseOut.getRecipientsId())) {
         User currUser = securityUtil.getCurrUser();
         warehouseOut.setRecipientsId(currUser.getId());
         warehouseOut.setRecipients(currUser.getNickname());

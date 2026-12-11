@@ -184,7 +184,7 @@
 | 配置项 | Vue2 (Vue CLI) | Vue3 (Vite) |
 |---|---|---|
 | 开发服务器 | `devServer: { host, port: 8080 }` | `server: { host, port: 8080 }` |
-| 代理 | `devServer.proxy['/zwz'] = { target: 'http://127.0.0.1:8081' }` | `server.proxy['/zwz'] = { target: 'http://127.0.0.1:8081', changeOrigin: true }` |
+| 代理 | `devServer.proxy['/zyh'] = { target: 'http://127.0.0.1:8081' }` | `server.proxy['/zyh'] = { target: 'http://127.0.0.1:8081', changeOrigin: true }` |
 | 压缩插件 | `CompressionPlugin` from `compression-webpack-plugin` | `vite-plugin-compression` |
 | `productionSourceMap` | `false` | `build.sourcemap: false` |
 | 路径别名 `@` | Vue CLI 默认支持 | `resolve.alias: { '@': path.resolve(__dirname, 'src') }` |
@@ -240,7 +240,7 @@ foreach($k in $pat.Keys){ $n=0; foreach($f in $files){ $c=Get-Content $f.FullNam
 | Swagger 注解（`@Api`/`@ApiOperation`/`@ApiModel`） | ✅ 100+ 处 | 所有 Controller 和 Entity |
 | `springfox-swagger-ui` 依赖（UI 页面） | ❌ 没有 | `pom.xml` 中无 |
 | Swagger 配置类（`@EnableSwagger2` + `Docket`） | ❌ 没有 | `back/src/main/java` 中搜索为 0 |
-| Security 放行 Swagger 路径 | ❌ 没有 | 访问 `/swagger-ui.html` 被 302 到 `/zwz/common/needLogin` |
+| Security 放行 Swagger 路径 | ❌ 没有 | 访问 `/swagger-ui.html` 被 302 到 `/zyh/common/needLogin` |
 | `/v2/api-docs` 直接访问 | ❌ 被拦截 | 302 跳转到登录 |
 
 ### 14.2 启用 Swagger 的三步改造
@@ -258,10 +258,10 @@ foreach($k in $pat.Keys){ $n=0; foreach($f in $files){ $c=Get-Content $f.FullNam
 
 **第 2 步：新建 Swagger 配置类**
 
-路径：`back/src/main/java/cn/zwz/basics/config/SwaggerConfig.java`
+路径：`back/src/main/java/cn/zyh/basics/config/SwaggerConfig.java`
 
 ```java
-package cn.zwz.basics.config;
+package cn.zyh.basics.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -281,7 +281,7 @@ public class SwaggerConfig {
         return new Docket(DocumentationType.SWAGGER_2)
                 .apiInfo(apiInfo())
                 .select()
-                .apis(RequestHandlerSelectors.basePackage("cn.zwz"))
+                .apis(RequestHandlerSelectors.basePackage("cn.zyh"))
                 .paths(PathSelectors.any())
                 .build();
     }
@@ -327,7 +327,7 @@ release:
 | `http://localhost:8081/v2/api-docs` | OpenAPI JSON（可导入 Postman/Apifox） |
 | `http://localhost:8081/swagger-resources` | 资源列表 |
 
-> 后端 context-path 是 `/`，所以路径前**不需要**加 `/zwz`。
+> 后端 context-path 是 `/`，所以路径前**不需要**加 `/zyh`。
 
 ### 14.4 Vue3 前端迁移时如何使用 Swagger
 

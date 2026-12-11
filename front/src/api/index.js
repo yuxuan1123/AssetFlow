@@ -1,8 +1,8 @@
 import { getRequest, postRequest, putRequest, postBodyRequest, getNoAuthRequest, postNoAuthRequest } from '@/libs/axios';
 
-export const uploadFile = "/zwz/upload/file"
-export const drawCodeImage = "/zwz/common/captcha/draw/"
-export const getMenuList = "/zwz/permission/getMenuList"
+export const uploadFile = "/zyh/upload/file"
+export const drawCodeImage = "/zyh/common/captcha/draw/"
+export const getMenuList = "/zyh/permission/getMenuList"
 
 
 export const login = (params) => {

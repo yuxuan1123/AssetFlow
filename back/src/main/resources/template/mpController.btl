@@ -1,10 +1,10 @@
 package ${entity.controllerPackage};
 
-import cn.zwz.basics.utils.PageUtil;
-import cn.zwz.basics.utils.ResultUtil;
-import cn.zwz.basics.baseVo.PageVo;
-import cn.zwz.basics.baseVo.Result;
-import cn.zwz.data.utils.ZwzNullUtils;
+import cn.zyh.basics.utils.PageUtil;
+import cn.zyh.basics.utils.ResultUtil;
+import cn.zyh.basics.baseVo.PageVo;
+import cn.zyh.basics.baseVo.Result;
+import cn.zyh.data.utils.ZyhNullUtils;
 import ${entity.entityPackage}.${entity.className};
 import ${entity.servicePackage}.I${entity.className}Service;
 import cn.hutool.core.util.StrUtil;
@@ -25,7 +25,7 @@ import java.util.List;
 @Slf4j
 @RestController
 @Api(tags = "${entity.description}管理接口")
-@RequestMapping("/zwz/${entity.classNameLowerCase}")
+@RequestMapping("/zyh/${entity.classNameLowerCase}")
 @Transactional
 public class ${entity.className}Controller {
 
@@ -54,7 +54,7 @@ public class ${entity.className}Controller {
     @ApiOperation(value = "查询${entity.description}")
     public Result<IPage<${entity.className}>> getByPage(@ModelAttribute ${entity.className} ${entity.classNameLowerCase} ,@ModelAttribute PageVo page){
         QueryWrapper<${entity.className}> qw = new QueryWrapper<>();
-        if(!ZwzNullUtils.isNull(${entity.classNameLowerCase}.getCreateBy())) {
+        if(!ZyhNullUtils.isNull(${entity.classNameLowerCase}.getCreateBy())) {
         }
         IPage<${entity.className}> data = i${entity.className}Service.page(PageUtil.initMpPage(page),qw);
         return new ResultUtil<IPage<${entity.className}>>().setData(data);

@@ -4,7 +4,7 @@
       <%
       if(searchSize>0&&!hideSearch){
       %>
-      <Row v-show="openSearch" @keydown.enter.native="handleSearch">
+      <Row v-show="openSearch" @keydown.enter="handleSearch">
         <Form ref="searchForm" :model="searchForm" inline :label-width="70">
         <%
         for(item in fields){
@@ -74,7 +74,7 @@
       <%
       if(searchSize>0&&hideSearch){
       %>
-      <Row v-show="openSearch" @keydown.enter.native="handleSearch">
+      <Row v-show="openSearch" @keydown.enter="handleSearch">
         <Form ref="searchForm" :model="searchForm" inline :label-width="70" class="search-form">
         <%
         for(item in firstTwo){
@@ -342,10 +342,10 @@
         }
         %>
       </Form>
-      <div slot="footer">
+      <template #footer>
         <Button type="text" @click="modalVisible=false">取消</Button>
         <Button type="primary" :loading="submitLoading" @click="handleSubmit">提交</Button>
-      </div>
+      </template>
     </Modal>
   </div>
 </template>
@@ -557,18 +557,14 @@ export default {
               h(
                 "Button",
                 {
-                  props: {
-                    type: "primary",
-                    size: "small",
-                    icon: "ios-create-outline"
-                  },
+                  type: "primary",
+                  size: "small",
+                  icon: "ios-create-outline",
                   style: {
                     marginRight: "5px"
                   },
-                  on: {
-                    click: () => {
-                      this.edit(params.row);
-                    }
+                  onClick: () => {
+                    this.edit(params.row);
                   }
                 },
                 "编辑"
@@ -576,15 +572,11 @@ export default {
               h(
                 "Button",
                 {
-                  props: {
-                    type: "error",
-                    size: "small",
-                    icon: "md-trash"
-                  },
-                  on: {
-                    click: () => {
-                      this.remove(params.row);
-                    }
+                  type: "error",
+                  size: "small",
+                  icon: "md-trash",
+                  onClick: () => {
+                    this.remove(params.row);
                   }
                 },
                 "删除"

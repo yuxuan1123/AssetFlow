@@ -1,7 +1,7 @@
 <template>
   <div>
     <Card>
-      <div slot="title">
+      <template #title>
         <div class="edit-head">
           <a @click="close" class="back-title">
             <Icon type="ios-arrow-back" />返回
@@ -12,7 +12,7 @@
             <Icon type="ios-close" size="31" class="ivu-icon-ios-close" />
           </a>
         </div>
-      </div>
+      </template>
       <Form ref="form" :model="form" :label-width="100" :rules="formValidate" label-position="left" <% if(rowNum>1){ %>inline<% } %>>
         <%
         for(item in fields){

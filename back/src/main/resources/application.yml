@@ -47,26 +47,25 @@ spring:
       fail-on-empty-beans: false
 intercept:
   verification:
-    - /zwz/login
-    - /zwz/user/regist
+    - /zyh/login
+    - /zyh/user/regist
   wechat:
-    - /zwz/user/smsLogin
-    - /zwz/user/resetByMobile
-    - /zwz/user/changeMobile
+    - /zyh/user/smsLogin
+    - /zyh/user/resetByMobile
+    - /zyh/user/changeMobile
 release:
   authentication:
-    - /zwz/actuator/**
-    - /zwz/dictData/getByType/**
-    - /zwz/file/view/**
-    - /zwz/ws/**
-    - /zwz/setting/notice
-    - /zwz/user/regist
-    - /zwz/common/**
+    - /zyh/actuator/**
+    - /zyh/dictData/getByType/**
+    - /zyh/file/view/**
+    - /zyh/ws/**
+    - /zyh/setting/notice
+    - /zyh/user/regist
+    - /zyh/common/**
     - /**/*.js
     - /**/*.css
     - /**/*.png
     - /**/*.ico
-    - /zwz/test/**
     - /swagger-ui.html
     - /swagger-ui/**
     - /swagger-resources/**
