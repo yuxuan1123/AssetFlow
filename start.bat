@@ -116,13 +116,17 @@ echo   [OK] Node: !NODE_VER!
 
 :: ------------------------------------------------------------
 :: 2. 依赖服务检测（MySQL / Redis）
-::    用 PowerShell TcpClient 探测，比 netstat 更可靠且不受系统语言影响
+::    用 netstat 探测监听状态，未启动则尝试自动拉起
 :: ------------------------------------------------------------
 echo.
 echo [2/5] 检测 MySQL 与 Redis...
 
 set "MYSQL_OK=0"
 set "REDIS_OK=0"
+
+:: 本机免安装 MySQL / Redis 的位置（可用环境变量覆盖）
+if not defined MYSQL_HOME set "MYSQL_HOME=D:\tools\mysql-8.0.29-winx64"
+if not defined REDIS_HOME set "REDIS_HOME=D:\tools\redis"
 
 call :check_port 3306
 if "!PORT_STATE!"=="OPEN" set "MYSQL_OK=1"
@@ -136,10 +140,19 @@ if "!REDIS_OK!"=="0" (
     if "!AUTO_SVC!"=="1" call :try_start_redis
 )
 
-:: 自动拉起后再探测一次
+:: 等待 MySQL 端口就绪（初始化需要几秒，最多 30 秒）
 if "!MYSQL_OK!"=="0" (
+    set /a MW=0
+    :wait_mysql_start
     call :check_port 3306
     if "!PORT_STATE!"=="OPEN" set "MYSQL_OK=1"
+    if "!MYSQL_OK!"=="0" (
+        set /a MW+=2
+        if !MW! lss 30 (
+            call :sleep 2
+            goto :wait_mysql_start
+        )
+    )
 )
 if "!REDIS_OK!"=="0" (
     call :check_port 6379
@@ -225,7 +238,7 @@ start "asset-stock-backend" /d "%BACK_DIR%" cmd /k ""%MVN_EXE%" spring-boot:run"
 echo   等待后端启动...
 set /a WAIT=0
 :wait_backend
-timeout /t 2 /nobreak >nul
+call :sleep 2
 set /a WAIT+=2
 call :check_port 8081
 if "!PORT_STATE!"=="OPEN" goto :backend_ready
@@ -244,7 +257,7 @@ start "asset-stock-frontend" /d "%FRONT_DIR%" cmd /k ""%NODE_EXE%" node_modules\
 :: 等待前端端口就绪
 set /a WAIT=0
 :wait_front
-timeout /t 2 /nobreak >nul
+call :sleep 2
 set /a WAIT+=2
 call :check_port 8080
 if "!PORT_STATE!"=="OPEN" goto :front_ready
@@ -270,7 +283,7 @@ echo ============================================================
 echo.
 
 :: 自动打开浏览器
-timeout /t 2 /nobreak >nul
+call :sleep 2
 start "" "http://localhost:8080"
 
 echo 按任意键退出本窗口（不影响已启动的服务）...
@@ -303,10 +316,22 @@ exit /b 0
 ::  子程序：尝试以 Windows 服务方式启动 MySQL
 ::  只对"已注册为服务"的 MySQL 有效，不装服务、不改配置
 :: ============================================================
+:: ============================================================
+::  子程序：启动 MySQL
+::  1) 优先用本机免安装版 MYSQL_HOME\bin\mysqld.exe + my.ini
+::  2) 其次尝试 net start 常见服务名（需管理员权限）
+:: ============================================================
 :try_start_mysql
-echo   尝试启动 MySQL 服务...
-:: 优先按常见服务名直接尝试（MySQL80 / MySQL / MySQL57 / MariaDB）
+echo   尝试启动 MySQL...
 set "MYSQL_SVC="
+if exist "!MYSQL_HOME!\bin\mysqld.exe" (
+    if exist "!MYSQL_HOME!\my.ini" (
+        start "asset-stock-mysql" /min cmd /c ""!MYSQL_HOME!\bin\mysqld.exe" --defaults-file="!MYSQL_HOME!\my.ini" --console > "!MYSQL_HOME!\run.log" 2>&1"
+        echo   [OK] 已拉起 MySQL: !MYSQL_HOME!
+        exit /b 0
+    )
+)
+:: 回退：按常见服务名尝试（MySQL80 / MySQL / MySQL57 / MySQL56 / MariaDB）
 for %%s in (MySQL80 MySQL MySQL57 MySQL56 MariaDB) do (
     if not defined MYSQL_SVC (
         net start "%%s" >nul 2>&1
@@ -316,24 +341,28 @@ for %%s in (MySQL80 MySQL MySQL57 MySQL56 MariaDB) do (
 if defined MYSQL_SVC (
     echo   [OK] 已启动 MySQL 服务: !MYSQL_SVC!
 ) else (
-    echo   [提示] 未能启动 MySQL 服务，请手动启动数据库
+    echo   [提示] 未能启动 MySQL，请手动启动数据库
 )
 exit /b 0
 
 :: ============================================================
-::  子程序：尝试启动 Redis（redis-server.exe）
+::  子程序：启动 Redis
+::  1) 优先用 REDIS_HOME\redis-server.exe
+::  2) 其次在常见安装目录 / PATH 中查找
 :: ============================================================
 :try_start_redis
 echo   尝试启动 Redis...
 set "REDIS_EXE="
-for %%d in (
-    "C:\Program Files\Redis\redis-server.exe"
-    "C:\Program Files (x86)\Redis\redis-server.exe"
-    "D:\Redis\redis-server.exe"
-    "D:\Program Files\Redis\redis-server.exe"
-    "C:\Redis\redis-server.exe"
-) do (
-    if not defined REDIS_EXE if exist "%%~d" set "REDIS_EXE=%%~d"
+if exist "!REDIS_HOME!\redis-server.exe" set "REDIS_EXE=!REDIS_HOME!\redis-server.exe"
+if not defined REDIS_EXE (
+    for %%d in (
+        "C:\Program Files\Redis\redis-server.exe"
+        "C:\Program Files (x86)\Redis\redis-server.exe"
+        "D:\Redis\redis-server.exe"
+        "C:\Redis\redis-server.exe"
+    ) do (
+        if not defined REDIS_EXE if exist "%%~d" set "REDIS_EXE=%%~d"
+    )
 )
 if not defined REDIS_EXE (
     for /f "delims=" %%p in ('where redis-server 2^>nul') do (
@@ -341,9 +370,26 @@ if not defined REDIS_EXE (
     )
 )
 if defined REDIS_EXE (
-    start "asset-stock-redis" /min "!REDIS_EXE!"
+    for %%f in ("!REDIS_EXE!") do set "REDIS_DIR=%%~dpf"
+    set "REDIS_CONF="
+    if exist "!REDIS_DIR!redis.windows.conf" set "REDIS_CONF=!REDIS_DIR!redis.windows.conf"
+    if defined REDIS_CONF (
+        start "asset-stock-redis" /min cmd /c ""!REDIS_EXE!" "!REDIS_CONF!" > "!REDIS_DIR!redis.log" 2>&1"
+    ) else (
+        start "asset-stock-redis" /min cmd /c ""!REDIS_EXE!" > "!REDIS_DIR!redis.log" 2>&1"
+    )
     echo   [OK] 已拉起 Redis: !REDIS_EXE!
 ) else (
     echo   [提示] 未找到 redis-server.exe，请手动启动 Redis
 )
+exit /b 0
+
+:: ============================================================
+::  子程序：等待指定秒数
+::  用法：call :sleep 2
+::  说明：用 ping 本机代替 timeout，避免 PATH 中 GNU timeout
+::        （Git Bash 自带）抢先命中导致 "/t 不是合法时间间隔"。
+:: ============================================================
+:sleep
+ping -n %1 127.0.0.1 >nul 2>&1
 exit /b 0
