@@ -3,9 +3,8 @@
 -- 适用：已在运行、且数据来自旧版 asset221024.sql 的 assets 库
 --
 -- 执行前提：
---   1. 后端已完成改造并重新打包（cn/zyh/test 包已删除、zwz 已改名 zyh）
---   2. 已备份数据库：mysqldump -uroot -p assets > assets_backup.sql
---   3. 建议停后端再执行，避免前端仍在下发 demo 菜单
+--   1. 已备份数据库：mysqldump -uroot -p assets > assets_backup.sql
+--   2. 建议停后端再执行，避免前端仍在下发 demo 菜单
 --
 -- 执行方式：mysql -uroot -p assets < cleanup_demo.sql
 -- ============================================================================
@@ -67,8 +66,6 @@ DROP TABLE IF EXISTS a_teacher;
 DELETE FROM a_log
 WHERE request_url LIKE '/zyh/student/%'
    OR request_url LIKE '/zyh/teacher/%'
-   OR request_url LIKE '/zwz/student/%'      -- 兼容未改名的旧库
-   OR request_url LIKE '/zwz/teacher/%'
    OR code = 'CHART-01';
 
 
