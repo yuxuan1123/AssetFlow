@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>2楼座位图</title><style>
+*{box-sizing:border-box}
+body{margin:24px;font-family:"Microsoft YaHei",sans-serif;background:#f5f6f8}
+.bar{margin-bottom:12px;font-size:13px;color:#444}
+.box{overflow:auto;background:#fff;padding:12px;border-radius:6px;display:inline-block;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+table{border-collapse:collapse;table-layout:fixed}
+td{width:56px;border:1px solid #c8ccd4;background:#eceff4;text-align:center;vertical-align:middle;font-size:10px;line-height:1;padding:0;outline:none;white-space:nowrap;overflow:hidden}
+td.seat{background:#fff;color:#d0021b;font-weight:700}
+td:focus{background:#fff8dc;box-shadow:inset 0 0 0 2px #f0a020}
+</style></head><body>
+<div class="bar">缩放 <input type="range" min="50" max="300" value="100"
+ oninput="var t=document.getElementById('seatTable');t.style.zoom=this.value+'%';zv.textContent=this.value+'%'"> <span id="zv">100%</span></div>
+<div class="box"><table id="seatTable"><tbody>
+  <tr style="height:11px">
+    <td rowspan="30" colspan="4"></td>
+    <td></td>
+    <td rowspan="3" colspan="7"></td>
+    <td rowspan="3"></td>
+    <td class="seat" rowspan="6">2F-E07</td>
+    <td rowspan="39"></td>
+    <td class="seat" rowspan="3">2F-F01</td>
+    <td class="seat" rowspan="3">2F-F07</td>
+    <td class="seat" rowspan="3">2F-F13</td>
+    <td class="seat" rowspan="3">2F-G01</td>
+    <td class="seat" rowspan="3">2F-G07</td>
+    <td rowspan="27"></td>
+    <td class="seat" rowspan="3">2F-H01</td>
+    <td class="seat" rowspan="3">2F-H06</td>
+    <td rowspan="27"></td>
+    <td class="seat" rowspan="3">2F-I01</td>
+    <td class="seat" rowspan="3">2F-I08</td>
+    <td rowspan="27"></td>
+    <td class="seat" rowspan="3">2F-J01</td>
+    <td class="seat" rowspan="3">2F-J06</td>
+    <td rowspan="27"></td>
+    <td class="seat" rowspan="7" colspan="2">2F-K01</td>
+    <td class="seat" rowspan="18" colspan="2">2F-L01</td>
+    <td class="seat" rowspan="18">2F-M1</td>
+  </tr>
+  <tr style="height:11px">
+    <td rowspan="2"></td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td rowspan="4" colspan="9"></td>
+    <td class="seat" rowspan="4">2F-F02</td>
+    <td class="seat" rowspan="4">2F-F08</td>
+    <td rowspan="4"></td>
+    <td class="seat" rowspan="4">2F-G02</td>
+    <td class="seat" rowspan="4">2F-G08</td>
+    <td rowspan="4" colspan="2"></td>
+    <td class="seat" rowspan="3">2F-I02</td>
+    <td class="seat" rowspan="3">2F-I09</td>
+    <td rowspan="4" colspan="2"></td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td class="seat">2F-E14</td>
+    <td class="seat" rowspan="4">2F-I03</td>
+    <td class="seat" rowspan="4">2F-I10</td>
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="11" colspan="2">2F-A01</td>
+    <td rowspan="32" colspan="3"></td>
+    <td class="seat" rowspan="4">2F-D01</td>
+    <td class="seat" rowspan="4">2F-D08</td>
+    <td rowspan="32"></td>
+    <td class="seat" rowspan="4">2F-E01</td>
+    <td class="seat" rowspan="4">2F-E08</td>
+    <td class="seat" rowspan="4">2F-F03</td>
+    <td class="seat" rowspan="4">2F-F09</td>
+    <td rowspan="12"></td>
+    <td class="seat" rowspan="4">2F-G03</td>
+    <td class="seat" rowspan="4">2F-G09</td>
+    <td class="seat" rowspan="4">2F-H02</td>
+    <td class="seat" rowspan="4">2F-H07</td>
+    <td class="seat" rowspan="4">2F-J02</td>
+    <td class="seat" rowspan="4">2F-J07</td>
+    <td class="seat" rowspan="4">2F-K02</td>
+    <td class="seat" rowspan="4">2F-K06</td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="4">2F-I04</td>
+    <td class="seat" rowspan="4">2F-I11</td>
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="4">2F-D02</td>
+    <td class="seat" rowspan="4">2F-D09</td>
+    <td class="seat" rowspan="4">2F-E02</td>
+    <td class="seat" rowspan="4">2F-E09</td>
+    <td class="seat" rowspan="4">2F-F04</td>
+    <td class="seat" rowspan="4">2F-F10</td>
+    <td class="seat" rowspan="4">2F-G04</td>
+    <td class="seat" rowspan="4">2F-G10</td>
+    <td class="seat" rowspan="4">2F-H03</td>
+    <td class="seat" rowspan="4">2F-H08</td>
+    <td class="seat" rowspan="4">2F-J03</td>
+    <td class="seat" rowspan="4">2F-J08</td>
+    <td class="seat" rowspan="4">2F-K03</td>
+    <td class="seat" rowspan="4">2F-K07</td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="3">2F-I05</td>
+    <td class="seat" rowspan="3">2F-I12</td>
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="4">2F-D03</td>
+    <td class="seat" rowspan="4">2F-D10</td>
+    <td class="seat" rowspan="4">2F-E03</td>
+    <td class="seat" rowspan="4">2F-E10</td>
+    <td class="seat" rowspan="4">2F-F05</td>
+    <td class="seat" rowspan="4">2F-F11</td>
+    <td class="seat" rowspan="4">2F-G05</td>
+    <td class="seat" rowspan="4">2F-G11</td>
+    <td class="seat" rowspan="4">2F-H04</td>
+    <td class="seat" rowspan="4">2F-H09</td>
+    <td class="seat" rowspan="4">2F-J04</td>
+    <td class="seat" rowspan="4">2F-J09</td>
+    <td class="seat" rowspan="4">2F-K04</td>
+    <td class="seat" rowspan="4">2F-K08</td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="3">2F-I06</td>
+    <td class="seat" rowspan="3">2F-I13</td>
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="5" colspan="2">2F-B01</td>
+    <td rowspan="9" colspan="3"></td>
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="4">2F-D04</td>
+    <td class="seat" rowspan="4">2F-D11</td>
+    <td class="seat" rowspan="4">2F-E04</td>
+    <td class="seat" rowspan="4">2F-E11</td>
+    <td class="seat" rowspan="4">2F-F06</td>
+    <td class="seat" rowspan="4">2F-F12</td>
+    <td rowspan="4"></td>
+    <td class="seat" rowspan="4">2F-G06</td>
+    <td class="seat" rowspan="4">2F-G12</td>
+    <td class="seat" rowspan="4">2F-H05</td>
+    <td class="seat" rowspan="4">2F-H10</td>
+    <td class="seat" rowspan="4">2F-J05</td>
+    <td class="seat" rowspan="4">2F-J10</td>
+    <td class="seat" rowspan="4">2F-K05</td>
+    <td class="seat" rowspan="4">2F-K09</td>
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="3">2F-I07</td>
+    <td class="seat" rowspan="3">2F-I14</td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="4">2F-C01</td>
+    <td class="seat" rowspan="4">2F-C04</td>
+    <td class="seat" rowspan="4">2F-D05</td>
+    <td class="seat" rowspan="4">2F-D12</td>
+    <td rowspan="4" colspan="2"></td>
+    <td rowspan="4" colspan="5"></td>
+    <td rowspan="4" colspan="2"></td>
+    <td rowspan="4" colspan="2"></td>
+    <td class="seat" rowspan="2">2F-J11</td>
+    <td rowspan="2"></td>
+    <td rowspan="4" colspan="2"></td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td rowspan="2" colspan="2"></td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="3">2F-C02</td>
+    <td class="seat" rowspan="3">2F-C03</td>
+    <td class="seat" rowspan="4">2F-D06</td>
+    <td class="seat" rowspan="4">2F-D13</td>
+    <td class="seat" rowspan="4">2F-E05</td>
+    <td class="seat" rowspan="4">2F-E12</td>
+    <td rowspan="12" colspan="2"></td>
+    <td class="seat" rowspan="4">2F-S04</td>
+    <td class="seat" rowspan="4">2F-S01</td>
+    <td rowspan="22"></td>
+    <td class="seat" rowspan="4">2F-R04</td>
+    <td class="seat" rowspan="4">2F-R01</td>
+    <td rowspan="22"></td>
+    <td class="seat" rowspan="4">2F-Q04</td>
+    <td class="seat" rowspan="4">2F-Q01</td>
+    <td rowspan="22"></td>
+    <td class="seat" rowspan="4">2F-P04</td>
+    <td class="seat" rowspan="4">2F-P01</td>
+    <td rowspan="22"></td>
+    <td rowspan="12"></td>
+    <td rowspan="12" colspan="4"></td>
+    <td rowspan="22"></td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td colspan="6"></td>
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="4">2F-Y01</td>
+    <td class="seat" rowspan="4">2F-Y02</td>
+    <td class="seat" rowspan="4">2F-Y03</td>
+    <td class="seat" rowspan="4">2F-Y04</td>
+    <td rowspan="8" colspan="2"></td>
+    <td class="seat" rowspan="3">2F-D07</td>
+    <td class="seat" rowspan="3">2F-D14</td>
+    <td class="seat" rowspan="3">2F-E06</td>
+    <td class="seat" rowspan="3">2F-E13</td>
+    <td class="seat" rowspan="4">2F-S05</td>
+    <td class="seat" rowspan="4">2F-S02</td>
+    <td class="seat" rowspan="4">2F-R05</td>
+    <td class="seat" rowspan="4">2F-R02</td>
+    <td class="seat" rowspan="4">2F-Q05</td>
+    <td class="seat" rowspan="4">2F-Q02</td>
+    <td class="seat" rowspan="4">2F-P05</td>
+    <td class="seat" rowspan="4">2F-P02</td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td rowspan="5" colspan="2"></td>
+    <td rowspan="5" colspan="2"></td>
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="4">2F-Y05</td>
+    <td class="seat" rowspan="4">2F-Y06</td>
+    <td class="seat" rowspan="4">2F-Y07</td>
+    <td class="seat" rowspan="4">2F-Y08</td>
+    <td class="seat" rowspan="4">2F-S06</td>
+    <td class="seat" rowspan="4">2F-S03</td>
+    <td class="seat" rowspan="4">2F-R06</td>
+    <td class="seat" rowspan="4">2F-R03</td>
+    <td class="seat" rowspan="4">2F-Q06</td>
+    <td class="seat" rowspan="4">2F-Q03</td>
+    <td class="seat" rowspan="4">2F-P06</td>
+    <td class="seat" rowspan="4">2F-P03</td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td colspan="4"></td>
+    <td class="seat" rowspan="7" colspan="5">2F-W01</td>
+    <td class="seat" rowspan="2" colspan="2">2F-V03</td>
+    <td class="seat" rowspan="2" colspan="2">2F-V04</td>
+    <td class="seat" rowspan="4" colspan="2">2F-U01</td>
+    <td class="seat" rowspan="7" colspan="2">2F-T01</td>
+    <td rowspan="10" colspan="2"></td>
+    <td rowspan="10" colspan="2"></td>
+    <td rowspan="10" colspan="2"></td>
+    <td rowspan="10" colspan="2"></td>
+    <td rowspan="10" colspan="5"></td>
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="4">2F-Y09</td>
+    <td class="seat" rowspan="4">2F-Y10</td>
+    <td class="seat" rowspan="4">2F-Y11</td>
+    <td rowspan="5"></td>
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="2" colspan="4">2F-V02</td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="3" colspan="4">2F-V01</td>
+    <td class="seat" rowspan="3" colspan="2">2F-U02</td>
+  </tr>
+  <tr style="height:11px">
+    <td colspan="3"></td>
+  </tr>
+  <tr style="height:11px">
+    <td class="seat" rowspan="4" colspan="4">2F-X01</td>
+  </tr>
+  <tr style="height:11px">
+    <td rowspan="3" colspan="9"></td>
+    <td rowspan="3" colspan="4"></td>
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+  <tr style="height:11px">
+
+  </tr>
+</tbody></table></div>
+<script>document.querySelectorAll('#seatTable td').forEach(function(t){t.contentEditable='true'})</script>
+</body></html>

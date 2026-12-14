@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>6楼座位图</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 24px; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #f5f6f8; }
+
+  .bar { margin-bottom: 12px; font-size: 13px; color: #444; display: flex; align-items: center; gap: 10px; }
+  .bar input { width: 150px; }
+
+  .box { overflow: auto; background: #fff; padding: 12px; border-radius: 6px;
+         box-shadow: 0 1px 4px rgba(0,0,0,.08); display: inline-block; }
+
+  table { border-collapse: collapse; table-layout: fixed; }
+
+  td {
+    width: 68px;
+    border: 1px solid #c8ccd4;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 11px;
+    line-height: 1.1;
+    padding: 0 2px;
+    outline: none;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  tr.std td { height: 22px; }   /* 标 */
+  tr.sml td { height: 11px; }   /* 小 */
+
+  td.seat { color: #d0021b; font-weight: 700; }   /* 座位编号 */
+  td.area { background: #eceff4; color: #333; }   /* 功能区 */
+
+  td:focus { background: #fff8dc; box-shadow: inset 0 0 0 2px #f0a020; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  缩放
+  <input type="range" min="50" max="300" value="100"
+         oninput="var t=document.getElementById('seatTable');
+                  t.style.zoom=this.value+'%';
+                  document.getElementById('zv').textContent=this.value+'%';">
+  <span id="zv">100%</span>
+</div>
+
+<div class="box">
+<table id="seatTable">
+  <tbody>
+
+    <!-- 行1 -->
+    <tr class="std">
+      <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+      <td class="seat">6F-C01</td>
+      <td class="seat">6F-C02</td>
+      <td class="seat">6F-C03</td>
+      <td></td>
+      <td class="area" rowspan="2" colspan="2">仓库</td>
+    </tr>
+
+    <!-- 行2 -->
+    <tr class="std">
+      <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+      <td class="seat">6F-C04</td>
+      <td class="seat">6F-C05</td>
+      <td class="seat">6F-C06</td>
+      <td></td>
+    </tr>
+
+    <!-- 行3 -->
+    <tr class="sml">
+      <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+      <td></td><td></td><td></td>
+      <td></td>
+      <td class="seat" rowspan="2">6F-E01</td>
+      <td class="seat" rowspan="2">6F-E02</td>
+    </tr>
+
+    <!-- 行4 -->
+    <tr class="std">
+      <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+      <td class="seat">6F-C07</td>
+      <td class="seat">6F-C08</td>
+      <td class="seat">6F-C09</td>
+      <td></td>
+    </tr>
+
+    <!-- 行5 -->
+    <tr class="std">
+      <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+      <td class="seat">6F-C10</td>
+      <td class="seat">6F-C11</td>
+      <td class="seat">6F-C12</td>
+      <td></td>
+      <td class="seat" rowspan="2">6F-E03</td>
+      <td class="seat" rowspan="2">6F-E04</td>
+    </tr>
+
+    <!-- 行6 -->
+    <tr class="sml">
+      <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+      <td></td><td></td><td></td>
+      <td></td>
+    </tr>
+
+    <!-- 行7 -->
+    <tr class="std">
+      <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+      <td class="seat">6F-C13</td>
+      <td class="seat">6F-C14</td>
+      <td class="seat">6F-C15</td>
+      <td></td>
+      <td class="area" rowspan="3" colspan="2">会议室</td>
+    </tr>
+
+    <!-- 行8 -->
+    <tr class="std">
+      <td class="seat" rowspan="6">6F-A01</td>
+      <td class="area" colspan="3">茶水吧</td>
+      <td></td><td></td><td></td>
+      <td class="seat">6F-C16</td>
+      <td class="seat">6F-C17</td>
+      <td class="seat">6F-C18</td>
+      <td></td>
+    </tr>
+
+    <!-- 行9 -->
+    <tr class="sml">
+      <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+      <td></td><td></td><td></td>
+    </tr>
+
+    <!-- 行10 -->
+    <tr class="std">
+      <td></td>
+      <td class="seat">6F-B01</td>
+      <td class="seat">6F-B02</td>
+      <td class="seat">6F-B03</td>
+      <td class="seat">6F-B04</td>
+      <td></td><td></td>
+      <td class="seat">6F-D01</td>
+      <td class="seat">6F-D02</td>
+      <td class="seat">6F-D03</td>
+      <td class="area" rowspan="4" colspan="2">洽谈室</td>
+    </tr>
+
+    <!-- 行11 -->
+    <tr class="std">
+      <td></td>
+      <td class="seat">6F-B05</td>
+      <td class="seat">6F-B06</td>
+      <td class="seat">6F-B07</td>
+      <td class="seat">6F-B08</td>
+      <td></td><td></td>
+      <td class="seat">6F-D04</td>
+      <td class="seat">6F-D05</td>
+      <td class="seat">6F-D06</td>
+    </tr>
+
+    <!-- 行12 -->
+    <tr class="sml">
+      <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+      <td></td><td></td><td></td>
+    </tr>
+
+    <!-- 行13 -->
+    <tr class="std">
+      <td></td>
+      <td class="seat">6F-B09</td>
+      <td class="seat">6F-B10</td>
+      <td class="seat">6F-B11</td>
+      <td class="seat">6F-B12</td>
+      <td></td><td></td>
+      <td></td><td></td><td></td>
+    </tr>
+
+    <!-- 行14 -->
+    <tr class="std">
+      <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+      <td></td><td></td>
+      <td class="seat">6F-F01</td>
+      <td></td><td></td><td></td>
+    </tr>
+
+  </tbody>
+</table>
+</div>
+
+<script>
+  document.querySelectorAll('#seatTable td').forEach(function (td) {
+    td.contentEditable = 'true';
+  });
+</script>
+
+</body>
+</html>

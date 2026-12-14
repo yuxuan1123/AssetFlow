@@ -59,3 +59,18 @@ export const searchDepartment = (params) => {
 export const getDictDataByType = (type, params) => {
     return getRequest(`/dictData/getByType/${type}`, params)
 }
+export const getSeatMap = (params) => {
+    return getRequest('/seatMap/list', params)
+}
+export const updateSeatInfo = (params) => {
+    return postRequest('/seatMap/updateSeat', params)
+}
+export const addSeatInfo = (params) => {
+    return postRequest('/seatMap/addSeat', params)
+}
+export const delSeatInfo = (params) => {
+    return postRequest('/seatMap/delSeat', params)
+}
+export const updateSeatFloor = (params) => {
+    return postRequest('/seatMap/updateFloor', params)
+}
