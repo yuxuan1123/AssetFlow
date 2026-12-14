@@ -1,23 +1,34 @@
 <template>
 <div class="seat-page">
     <div class="seat-head">
-        <div class="seat-intro">
-            <h2 class="seat-heading">座位表</h2>
-            <p class="seat-sub">一张图代表一个楼层 · 座位直接用行列 + rowSpan / colSpan 描述尺寸，大小可以不同</p>
-        </div>
-        <div class="floor-switch">
-            <button
-                v-for="item in floorsMeta"
-                :key="item.id"
-                type="button"
-                class="floor-chip"
-                :class="{ active: item.id === activeFloorId }"
-                @click="switchFloor(item.id)"
+        <h2 class="seat-heading">座位表</h2>
+        <div class="head-tools">
+            <div class="floor-switch">
+                <button
+                    v-for="item in floorsMeta"
+                    :key="item.id"
+                    type="button"
+                    class="floor-chip"
+                    :class="{ active: item.id === activeFloorId }"
+                    :title="`${item.name} ${item.title} · ${item.count} 座`"
+                    @click="switchFloor(item.id)"
+                >
+                    <span class="floor-id">{{ item.name }}</span>
+                </button>
+            </div>
+            <Input
+                v-model="searchText"
+                class="seat-search"
+                size="small"
+                placeholder="搜索编号 / 人名"
+                clearable
+                @on-enter="focusFirstHit"
             >
-                <span class="floor-id">{{ item.name }}</span>
-                <span class="floor-title">{{ item.title }}</span>
-                <span class="floor-count">{{ item.count }} 座</span>
-            </button>
+                <template #prefix>
+                    <Icon type="ios-search" />
+                </template>
+            </Input>
+            <span v-if="searchText" class="search-hint">{{ hitSeats.length ? `命中 ${hitSeats.length}` : '无匹配' }}</span>
             <Button size="small" type="primary" :disabled="!activeFloor" @click="addSeat">新增座位</Button>
             <Button size="small" class="reset-btn" @click="loadFloors">刷新</Button>
         </div>
@@ -44,29 +55,23 @@
             >
                 <Background variant="lines" :gap="GRID_LINE_GAP" :line-width="1" color="#ece8df" />
                 <Controls position="bottom-left" :show-interactive="false" />
-                <MiniMap
-                    position="bottom-right"
-                    pannable
-                    zoomable
-                    :node-color="miniMapColor"
-                    :mask-color="'rgba(247, 245, 240, 0.72)'"
-                />
             </VueFlow>
+
+            <SeatMiniMap
+                v-if="activeFloor"
+                :nodes="nodes"
+                :viewport="viewport"
+                :dimensions="dimensions"
+                :color="miniMapColor"
+                @move="onMiniMove"
+            />
 
             <div v-if="!activeFloor" class="canvas-empty">
                 {{ loading ? '正在加载座位表…' : '暂无楼层数据' }}
             </div>
-
-            <div class="canvas-legend">
-                <span v-for="(item, key) in SEAT_STATUS" :key="key" class="legend-item">
-                    <i class="legend-dot" :class="key"></i>{{ item.label }}
-                </span>
-            </div>
-            <div class="canvas-tip">拖拽座位换位 · 滚轮缩放 · 点击编辑属性</div>
         </section>
 
-        <aside class="seat-side">
-            <template v-if="selectedSeat">
+        <aside v-if="selectedSeat" class="seat-side">
                 <div class="side-head">
                     <div>
                         <div class="side-kicker">座位属性 · {{ activeFloor.name }}</div>
@@ -141,24 +146,18 @@
                 </div>
 
                 <Button size="small" type="error" ghost long @click="removeSeat">删除座位</Button>
-            </template>
 
-            <div v-else class="side-empty">
-                <div class="empty-mark">▦</div>
-                <p>点击画布中的座位<br />在这里查看并编辑它的属性</p>
-            </div>
-
-            <div class="side-note">
-                <div class="note-title">数据模型</div>
-                <p>floor → grid → seat。每个座位自带 rowSpan / colSpan，尺寸可以不一致；拖动后写回行列并吸附网格，不存像素坐标。</p>
-            </div>
+                <div class="side-note">
+                    <div class="note-title">数据模型</div>
+                    <p>floor → grid → seat。每个座位自带 rowSpan / colSpan，尺寸可以不一致；拖动后写回行列并吸附网格，不存像素坐标。</p>
+                </div>
         </aside>
     </div>
 
     <div class="seat-stats">
         <span class="stat-item"><i class="legend-dot free"></i>空闲 {{ stats.free }}</span>
         <span class="stat-item"><i class="legend-dot occupied"></i>使用中 {{ stats.occupied }}</span>
-        <span class="stat-item"><i class="legend-dot reserved"></i>已预订 {{ stats.reserved }}</span>
+        <span class="stat-item"><i class="legend-dot reserved"></i>新人 {{ stats.reserved }}</span>
         <span class="stat-item"><i class="legend-dot maintenance"></i>维护中 {{ stats.maintenance }}</span>
         <span class="stat-total">共 {{ stats.total }} 个座位</span>
     </div>
@@ -171,22 +170,23 @@ import { Message, Modal } from 'view-ui-plus';
 import { VueFlow, useVueFlow } from '@vue-flow/core';
 import { Background } from '@vue-flow/background';
 import { Controls } from '@vue-flow/controls';
-import { MiniMap } from '@vue-flow/minimap';
 import '@vue-flow/core/dist/style.css';
 import '@vue-flow/core/dist/theme-default.css';
 import '@vue-flow/controls/dist/style.css';
-import '@vue-flow/minimap/dist/style.css';
 import SeatNode from './SeatNode.vue';
 import AreaNode from './AreaNode.vue';
+import SeatMiniMap from './SeatMiniMap.vue';
 import { addSeatInfo, delSeatInfo, getSeatMap, updateSeatFloor, updateSeatInfo } from '@/api/index';
 import {
     GRID_LINE_GAP,
     SEAT_STATUS,
     SEAT_TYPE,
     areaAt,
+    baseColSpan,
     buildFloors,
     cellToPosition,
     countSeats,
+    displayName,
     firstFreeCell,
     floorToNodes,
     getSeats,
@@ -208,10 +208,12 @@ const edges = ref([]);
 const selectedNodeId = ref(null);
 const loading = ref(true);
 
-const { fitView, updateNode } = useVueFlow({ id: flowId });
+const { fitView, setCenter, updateNode, viewport, dimensions } = useVueFlow({ id: flowId });
 
+// 楼层内容宽高比差异很大（2F 70 列 × 294 行，6F 13 列 × 14 行），
+// 上限给到 2 倍，6F 这类小图才能放大填满画布，否则只占三分之一高度
 const fitCurrentFloor = () => {
-    nextTick(() => fitView({ padding: 0.06, maxZoom: 1 }));
+    nextTick(() => fitView({ padding: 0.06, maxZoom: 2 }));
 };
 
 // 从后端拉取楼层 / 区域 / 座位
@@ -245,6 +247,40 @@ const stats = computed(() =>
 );
 
 const statusLabel = (status) => (SEAT_STATUS[status] || {}).label || '';
+
+// ---------- 搜索：按编号或人名过滤，命中的座位在画布上高亮 ----------
+const searchText = ref('');
+const normalize = (value) => String(value || '').toLowerCase().replace(/\s+/g, '');
+
+const hitSeats = computed(() => {
+    const key = normalize(searchText.value);
+    if (!key || !activeFloor.value) {
+        return [];
+    }
+    return activeFloor.value.seats.filter((seat) => {
+        const owner = seat.occupant || '';
+        return (
+            normalize(seat.code).includes(key) ||
+            normalize(owner).includes(key) ||
+            normalize(displayName(owner)).includes(key)
+        );
+    });
+});
+
+// 回车跳到第一个命中项并居中，避免命中项在视口外看不到
+const focusFirstHit = () => {
+    const hit = hitSeats.value[0];
+    const floor = activeFloor.value;
+    if (!hit || !floor) {
+        return;
+    }
+    setCenter(
+        (hit.col + hit.colSpan / 2) * floor.cell.w,
+        (hit.row + hit.rowSpan / 2) * floor.cell.h,
+        { zoom: 1.2, duration: 320 }
+    );
+    selectedNodeId.value = hit.id;
+};
 
 const switchFloor = (id) => {
     if (id === activeFloorId.value) {
@@ -394,6 +430,7 @@ const onSeatResizeEnd = (seat, params) => {
 provide('seatControls', {
     cell: computed(() => activeFloor.value.cell),
     inset: computed(() => activeFloor.value.inset),
+    searchKey: computed(() => normalize(searchText.value)),
     limits: (seat) => {
         const floor = activeFloor.value;
         return {
@@ -444,7 +481,8 @@ const addSeat = async () => {
     if (!floor) {
         return;
     }
-    let cell = firstFreeCell(floor);
+    const colSpan = baseColSpan(floor);
+    let cell = firstFreeCell(floor, colSpan);
     let grew = false;
     if (!cell) {
         floor.grid.rows += 1;
@@ -458,7 +496,7 @@ const addSeat = async () => {
         rowIndex: cell.row,
         colIndex: cell.col,
         rowSpan: 1,
-        colSpan: 1,
+        colSpan,
         seatType: 'standard',
         status: 'free',
         occupant: ''
@@ -479,7 +517,7 @@ const addSeat = async () => {
         row: cell.row,
         col: cell.col,
         rowSpan: 1,
-        colSpan: 1,
+        colSpan,
         status: 'free',
         occupant: '',
         type: 'standard'
@@ -545,6 +583,11 @@ const miniMapColor = (node) => {
     }
     return '#ffffff';
 };
+
+// 缩略图拖动平移 / 滚轮缩放：立即生效，不做动画，手感才跟手
+const onMiniMove = ({ x, y, zoom }) => {
+    setCenter(x, y, { zoom: zoom === undefined ? viewport.value.zoom : zoom, duration: 0 });
+};
 </script>
 
 <style lang="less">
@@ -556,16 +599,16 @@ const miniMapColor = (node) => {
     min-height: 560px;
 }
 
-/* ---------- 页头 ---------- */
+/* ---------- 页头：标题 + 工具条压成一行 ---------- */
 .seat-head {
     display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
+    align-items: center;
+    gap: 16px;
     flex-wrap: wrap;
 }
 
 .seat-heading {
+    flex: none;
     margin: 0;
     font-size: 20px;
     font-weight: 600;
@@ -573,26 +616,31 @@ const miniMapColor = (node) => {
     color: var(--ink);
 }
 
-.seat-sub {
-    margin: 4px 0 0;
-    font-size: 12.5px;
-    color: var(--ink-3);
+.head-tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    flex-wrap: wrap;
 }
 
 .floor-switch {
     display: flex;
     align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 6px;
 }
 
 .floor-chip {
     display: flex;
-    align-items: baseline;
-    gap: 7px;
-    padding: 7px 13px;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    height: 30px;
+    padding: 0 12px;
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: 9px;
     background: #fff;
     font-family: inherit;
     cursor: pointer;
@@ -614,18 +662,18 @@ const miniMapColor = (node) => {
     color: var(--ink);
 }
 
-.floor-title {
-    font-size: 12px;
-    color: var(--ink-3);
+.seat-search {
+    width: 190px;
 }
 
-.floor-count {
-    font-size: 11px;
+.search-hint {
+    font-size: 11.5px;
     color: var(--gold-deep);
+    white-space: nowrap;
 }
 
 .reset-btn {
-    margin-left: 4px;
+    margin-left: 0;
 }
 
 /* ---------- 主体 ---------- */
@@ -662,33 +710,7 @@ const miniMapColor = (node) => {
     color: var(--ink-3);
 }
 
-.canvas-legend,
-.canvas-tip {
-    position: absolute;
-    top: 12px;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 7px 12px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.92);
-    font-size: 11.5px;
-    color: var(--ink-2);
-    backdrop-filter: blur(6px);
-}
-
-.canvas-legend {
-    left: 12px;
-}
-
-.canvas-tip {
-    right: 12px;
-    gap: 0;
-    color: var(--ink-3);
-}
-
+/* 图例已移除：状态由座位编号颜色表达，见 SeatNode.vue */
 .legend-item {
     display: flex;
     align-items: center;
@@ -889,29 +911,6 @@ const miniMapColor = (node) => {
     text-align: right;
 }
 
-.side-empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 26px 8px;
-    border: 1px dashed var(--line);
-    border-radius: var(--radius);
-    text-align: center;
-}
-
-.empty-mark {
-    font-size: 22px;
-    color: #cfc8ba;
-}
-
-.side-empty p {
-    margin: 0;
-    font-size: 12.5px;
-    line-height: 1.8;
-    color: var(--ink-3);
-}
-
 .side-note {
     margin-top: auto;
     padding: 12px 14px;
@@ -1020,14 +1019,6 @@ const miniMapColor = (node) => {
 
 .seat-canvas .vue-flow__controls-button:last-child {
     border-bottom: none;
-}
-
-.seat-canvas .vue-flow__minimap {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
 }
 
 @media (max-width: 1280px) {

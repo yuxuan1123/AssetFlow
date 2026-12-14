@@ -21,14 +21,15 @@ const SEAT_INSET = 2; // 座位在所占网格内的内缩上限，细分网格�
 export const SEAT_STATUS = {
     free: { label: '空闲' },
     occupied: { label: '使用中' },
-    reserved: { label: '已预订' },
+    reserved: { label: '新人' },
     maintenance: { label: '维护中' }
 };
 
 export const SEAT_TYPE = {
     standard: '标准工位',
     shared: '共享工位',
-    meeting: '会议位'
+    meeting: '会议位',
+    wall: '墙'
 };
 
 // 后端楼层数据 → 画布模型
@@ -60,6 +61,27 @@ export const buildFloors = (rows = []) =>
             type: seat.seatType || 'standard'
         }))
     }));
+
+/**
+ * 显示用姓名：中英混排只保留中文
+ * "KHANTIDA PAENGSRI（潘雨奇）" → "潘雨奇"
+ * "张三（ZHANG SAN）" → "张三"
+ * 纯英文名（无中文）原样返回，避免显示为空
+ */
+export const displayName = (name) => {
+    if (!name) {
+        return '';
+    }
+    const text = String(name).trim();
+    const pickChinese = (str) => (String(str).match(/[\u4e00-\u9fa5]/g) || []).join('');
+    // 优先取括号内的中文（英文名（中文名）是常见写法）
+    const bracket = /[（(]\s*([^）)]*?)\s*[）)]/.exec(text);
+    const fromBracket = bracket ? pickChinese(bracket[1]) : '';
+    if (fromBracket) {
+        return fromBracket;
+    }
+    return pickChinese(text) || text;
+};
 
 export const getSeats = (floor) => floor.seats;
 
@@ -117,16 +139,26 @@ export const nextSeatCode = (floor, letter = 'N') => {
     return `${letter}${String(max + 1).padStart(2, '0')}`;
 };
 
-// 找到第一个空闲的单格（不与座位、房间重叠）
-export const firstFreeCell = (floor) => {
+// 找到第一个空闲的格位（不与座位、房间重叠），宽度按 colSpan 列算
+export const firstFreeCell = (floor, colSpan = 1) => {
     for (let row = 0; row < floor.grid.rows; row += 1) {
-        for (let col = 0; col < floor.grid.cols; col += 1) {
-            if (!seatAt(floor, row, col, 1, 1) && !areaAt(floor, row, col, 1, 1)) {
+        for (let col = 0; col + colSpan <= floor.grid.cols; col += 1) {
+            if (!seatAt(floor, row, col, 1, colSpan) && !areaAt(floor, row, col, 1, colSpan)) {
                 return { row, col };
             }
         }
     }
     return null;
+};
+
+// 该楼层的基准座位列跨度：取现有座位里出现最多的 colSpan（2F 是 1，6F 是 3）
+export const baseColSpan = (floor) => {
+    const counts = {};
+    floor.seats.forEach((item) => {
+        counts[item.colSpan] = (counts[item.colSpan] || 0) + 1;
+    });
+    const best = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+    return best ? Number(best) : 1;
 };
 
 export const buildSeatNode = (floor, seat, selected = false) => ({
