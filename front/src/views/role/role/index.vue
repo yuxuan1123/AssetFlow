@@ -138,7 +138,7 @@ export default {
                     render: (h, params) => {
                         return h("div", [
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "success",
                                         size: "small",
@@ -158,7 +158,7 @@ export default {
                                 "菜单权限"
                             ),
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: params.row.defaultRole ? "primary" : "info",
                                         size: "small",
@@ -183,7 +183,7 @@ export default {
                                 params.row.defaultRole ? "取消默认" : "设为默认"
                             ),
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "warning",
                                         size: "small",
@@ -203,7 +203,7 @@ export default {
                                 "编辑"
                             ),
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "error",
                                         size: "small",
@@ -269,7 +269,7 @@ export default {
                 },
                 [
                     h("span", [
-                        h("Icon", {
+                        h(window.__VUI__.Icon, {
                             type: icon,
                             size: "16",
                             style: {

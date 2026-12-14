@@ -4,11 +4,11 @@
 <template>
 <Tabs :value="chooseName" @on-click="changeTab" type="card">
 
-    <TabPane label="固定资产" name="name1" icon="logo-windows">
+    <TabPane label="固定资产" name="name1">
         <main1></main1>
     </TabPane>
 
-    <TabPane label="耗材" name="name2" icon="logo-apple">
+    <TabPane label="耗材" name="name2">
         <main2></main2>
     </TabPane>
 

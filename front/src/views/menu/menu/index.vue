@@ -367,7 +367,7 @@ export default {
             }
             return h("span", [
                 h("span", [
-                    h("Icon", {
+                    h(window.__VUI__.Icon, {
                         type: icon,
                         size: "16",
                         style: {

@@ -1,8 +1,111 @@
-.ivu-shrinkable-menu{
+/* 侧边栏菜单：白色简约 + 暗金选中 */
+.ivu-shrinkable-menu {
     height: 100%;
     width: 100%;
 }
 
-.ivu-btn-text:hover {
-    background-color: rgba(255,255,255,.2) !important;
+.ivu-menu-light.ivu-menu-vertical {
+    background: transparent;
+    width: 100% !important;
+}
+
+.ivu-menu-vertical .ivu-menu-item,
+.ivu-menu-vertical .ivu-menu-submenu-title,
+.ivu-menu-vertical .ivu-menu-submenu,
+.ivu-menu-vertical .ivu-menu-submenu .ivu-menu {
+    width: 100%;
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-item,
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-submenu-title {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    line-height: 1.4;
+    margin: 2px 0;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    padding-left: 13px !important;
+    border-radius: 9px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    transition: all 0.16s ease;
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-submenu-title > i,
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-item > i {
+    margin-right: 10px;
+    color: #b6ae9e;
+    font-size: 16px;
+    transition: color 0.16s ease;
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-item:hover,
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-submenu-title:hover {
+    background: #f7f4ec;
+    color: var(--ink);
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-item:hover > i,
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-submenu-title:hover > i {
+    color: var(--gold);
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-item-active:not(.ivu-menu-submenu) {
+    background: var(--gold-soft);
+    color: var(--gold-deep);
+    font-weight: 600;
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-item-active:not(.ivu-menu-submenu) > i {
+    color: var(--gold-deep);
+}
+
+.ivu-menu-vertical .ivu-menu-item-active:not(.ivu-menu-submenu)::after,
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-item-active:not(.ivu-menu-submenu)::after {
+    display: none !important;
+    border-right: none !important;
+}
+
+.ivu-menu-vertical.ivu-menu-light::after {
+    display: none;
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-submenu-title-icon {
+    right: 12px;
+    color: #b6ae9e;
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-submenu .ivu-menu-item {
+    display: flex;
+    align-items: center;
+    padding-left: 38px !important;
+    font-size: 13px;
+    height: 38px;
+    line-height: 1.4;
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-submenu .ivu-menu-item > i {
+    display: none;
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-submenu .ivu-menu-item-active:not(.ivu-menu-submenu) {
+    background: var(--gold-soft);
+    color: var(--gold-deep);
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-submenu-title:hover,
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-submenu-title-selected {
+    color: var(--ink);
+}
+
+.ivu-menu-light.ivu-menu-vertical .ivu-menu-submenu-title-selected > i {
+    color: var(--gold);
+}
+
+.ivu-menu-submenu-title .layout-text,
+.ivu-menu-item .layout-text {
+    position: static;
+    display: inline-block;
+    white-space: nowrap;
 }

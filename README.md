@@ -1,8 +1,8 @@
-# 【前后端分离开发模板】基于 Vue 和 SpringBoot 的资产出入库管理系统
+# 资产出入库管理系统
 
 ## 软件简介
 
-本软件是基于Vue和SpringBoot的资产出入库管理系统，支持资产类型维护、资产入库、资产领用出库、资产出库审核这四大核心业务，适用于中小企业管理行政办公资产。系统给每个资产档案提供一个唯一标识，对物品入库、出库等各个作业环节进行快速批量的数据采集，确保中小企业及时掌握资产库存的真实数据，合理保持和控制企业库存。另外系统还包括员工管理、组织机构管理、文件管理、权限管理、图表分析功能，给中小企业提供更个性化的资产管理模式。
+本软件是基于 Vue 3 + Vite 和 SpringBoot 的资产出入库管理系统，支持资产类型维护、资产入库、资产领用出库、资产出库审核这四大核心业务，适用于中小企业管理行政办公资产。系统给每个资产档案提供一个唯一标识，对物品入库、出库等各个作业环节进行快速批量的数据采集，确保中小企业及时掌握资产库存的真实数据，合理保持和控制企业库存。另外系统还包括员工管理、组织机构管理、文件管理、权限管理、图表分析功能，给中小企业提供更个性化的资产管理模式。
 
 本系统采用了**基于角色的访问控制**，角色和菜单关联，一个角色可以配置多个菜单权限；然后再将用户和角色关联，一位用户可以赋予多个角色。这样用户就可以根据角色拿到该有的菜单权限，更方便中小企业管理人员进行权限管控。
 
@@ -31,29 +31,45 @@
 
 ## 软件技术选型
 
-### 前端
+### 前端（Vue 3 技术栈）
 
-lVue：Vue 是构建前端界面的核心框架，本系统采用 2.6.14 版本。
-
-View UI：基于 Vue.js 2 的组件库，本系统采用 4.7.0 版本。
+- **Vue 3.4.38**：使用 Composition API + `<script setup>` 语法糖，提供更简洁的组件逻辑组织方式
+- **Vite 5.4.0**：新一代前端构建工具，开发启动毫秒级响应，生产构建基于 Rollup，支持代码分割和 Tree Shaking
+- **view-ui-plus 1.3.24**：View UI 的 Vue 3 兼容版本，保留了原 View UI 的组件设计语言
+- **Vue Router 4.3.0**：Vue 3 官方路由，支持 Composition API 的 `useRouter` / `useRoute`
+- **Vuex 4.1.0**：Vue 3 配套状态管理
+- **Less**：CSS 预处理器
+- **@antv/g2plot 2.4.19**：数据可视化图表库
+- **axios 0.27.2**：HTTP 请求
+- **viewerjs 1.10.5**：图片预览
+- **xlsx 0.15.6**：Excel 导入导出
+- **vite-plugin-compression**：生产环境 gzip 压缩
 
 ### 后端
 
-- Spring Boot：构建系统核心逻辑的后端框架，本系统采用 2.7.3 版本。
-- MyBatis Plus：后端连接数据库的框架，本系统采用 3.5.2 版本。
+- **Spring Boot 2.7.4**：构建系统核心逻辑的后端框架
+- **Spring Security + JWT**：认证鉴权体系，角色权限由 Spring Security 的 AccessDecisionManager 动态加载
+- **MyBatis Plus 3.5.2**：后端连接数据库的 ORM 框架，封装通用 CRUD 和分页查询
+- **Druid**：数据库连接池，提供监控与 SQL 统计
+- **Redisson 3.17.6**：分布式锁、限流等 Redis 高级功能
+- **Hutool 5.8.7**：Java 工具类库
+- **Swagger 3.0.0 (springfox)**：API 文档
+- **Hibernate Validator**：实体类字段校验
+- **Apache POI 3.10**：Excel 导入导出
+- **beetl 2.9.10**：代码生成器模板引擎
 
 ### 数据库
 
-- MySQL：本项目的主数据库，本系统采用 8.0.30 版本。
-- Redis：本系统采用基于 Windows 版本的 Redis，用于图形验证码和用户菜单权限的临时存储，采用了 5.0.14.1 版本。
+- **MySQL 8.0.30**：主数据库
+- **Redis**：图形验证码、JWT Token 黑名单、用户菜单权限缓存、分布式锁与限流
 
 ### 开发环境
 
-- VsCode：项目前端的开发工具，使用版本为 1.68.0。
-- IntelliJ IDEA ：项目后端的开发工具，使用版本为 2022.2.1。
-- JDK：Java 的开发环境，使用版本为 17.0.4.1。
-- Maven：后端项目的打包工具，使用版本为 3.6.2。
-- NodeJs：前端项目的开发环境，使用版本为 16.13.0。
+- **IntelliJ IDEA**：后端开发
+- **JDK 17**：Java 运行环境（pom.xml 编译目标为 11，建议 JDK 17+）
+- **Maven**：后端项目构建
+- **Node.js 18+**：前端开发运行时（Vite 5 要求 Node >= 18）
+- **VsCode / WebStorm**：前端开发
 
 ### 图表(Antv)
 
@@ -65,9 +81,57 @@ View UI：基于 Vue.js 2 的组件库，本系统采用 4.7.0 版本。
 
 ![输入图片说明](image/53.png)
 
+## 快速开始
+
+### 环境要求
+
+| 依赖 | 版本要求 |
+| ---- | -------- |
+| JDK  | 17+      |
+| Node.js | 18+   |
+| MySQL | 8.0+     |
+| Redis | 5.0+     |
+| Maven | 3.6+     |
+
+### 启动后端
+
+```bash
+cd back
+mvn spring-boot:run
+```
+
+后端默认启动端口 `8081`，上下文路径 `/zyh`。
+
+### 启动前端
+
+```bash
+cd front
+npm install
+npm run dev
+```
+
+前端默认启动端口 `8080`，已在 `vite.config.js` 中配置好开发服务器代理，访问 `/zyh` 会自动转发到后端 `8081` 端口。
+
+### 生产构建
+
+```bash
+# 后端打包
+cd back && mvn clean package -DskipTests
+java -jar target/asset-stock-1.0.0.jar
+
+# 前端打包
+cd front && npm run build
+# 产物输出到 front/dist，可直接部署到 Nginx 等静态服务器
+```
+
+### 数据库初始化
+
+- 主库脚本：`asset221024.sql`
+- 清理演示数据脚本：`cleanup_demo.sql`
+
 ## 软件架构分析
 
-基于Vue和SpringBoot的资产出入库管理系统包括了**系统基础模块、资产类型维护模块、资产入库模块、资产领用出库模块、资产出库审核模块**这五大功能模块，其架构如下图所示。
+基于 Vue 3 + Vite 和 SpringBoot 的资产出入库管理系统包括了**系统基础模块、资产类型维护模块、资产入库模块、资产领用出库模块、资产出库审核模块**这五大功能模块，其架构如下图所示。
 
 ![输入图片说明](image/1.png#pic_center)
 
@@ -90,11 +154,11 @@ View UI：基于 Vue.js 2 的组件库，本系统采用 4.7.0 版本。
 
 ![输入图片说明](image/5.png#pic_center)
 
-用户成功进入系统后，可进入到基于Vue和SpringBoot的资产出入库管理系统的首页，首页展示了当前登陆的地址、现在的时间和用户配置的常用模块，如下图所示。
+用户成功进入系统后，可进入到基于 Vue 3 + Vite 和 SpringBoot 的资产出入库管理系统的首页，首页展示了当前登陆的地址、现在的时间和用户配置的常用模块，如下图所示。
 
 ![输入图片说明](image/6.png#pic_center)
 
-用户点击顶部的“数据中心”一级菜单后，左侧的二级菜单也会发生改变，如下图所示。
+用户点击顶部的"数据中心"一级菜单后，左侧的二级菜单也会发生改变，如下图所示。
 
 ![输入图片说明](image/7.png#pic_center)
 
@@ -134,7 +198,7 @@ View UI：基于 Vue.js 2 的组件库，本系统采用 4.7.0 版本。
 | existingNumber | BigDecimal | 15   | 现有数量 | 非空       |
 | unitPrice      | BigDecimal | 15   | 单价     | 非空       |
 | totalPrice     | BigDecimal | 15   | 总价     | 非空       |
-| remarks        | Varchar    | 255  | 备注     |            |s
+| remarks        | Varchar    | 255  | 备注     |            |
 
 我将资产分为了固定资产和耗材，用nature字段来区分，固定资产指的是大件资产，如台式机、显示器、生产设备等，耗材指的是会被消耗的资产，如A4纸、签字笔等。用户可以在顶部的页签进行切换查询，如下图所示。
 
@@ -205,33 +269,68 @@ public Result<Object> delByIds(@RequestParam String[] ids){
 
 ![输入图片说明](image/19.png#pic_center)
 
+资产入库单实体类的字段明细如下：
+
+| 字段名称  | 数据类型   | 长度 | 字段含义 | 备注       |
+| --------- | ---------- | ---- | -------- | ---------- |
+| Id        | Varchar    | 255  | 唯一标识 | 非空，主键 |
+| assetId   | Varchar    | 255  | 资产ID   | 非空，外键 |
+| assetName | Varchar    | 255  | 资产名称 | 非空       |
+| invoice   | Varchar    | 255  | 发票单号 | 非空       |
+| model     | Varchar    | 15   | 型号     | 非空       |
+| unitPrice | BigDecimal | 15   | 单价     | 非空       |
+| nature    | Varchar    | 15   | 性质     | 非空       |
+| number    | BigDecimal | 15   | 入库数量 | 非空       |
+| remarks   | Varchar    | 255  | 备注     |            |
+
 用户可以对某个资产进行入库操作，点击顶部的添加按钮，进入到资产入库界面，如下图所示。
 
 ![输入图片说明](image/20.png#pic_center)
 
-其中第一个输入表单为资产，这是一个选择器组件，使用View UI的 Drawer 抽屉实现，选择器的界面如下图所示，资产的数据来源是资产类型模块。
+其中第一个输入表单为资产，这是一个选择器组件，使用 view-ui-plus 的 Drawer 抽屉实现，选择器的界面如下图所示，资产的数据来源是资产类型模块。
 
 ![输入图片说明](image/21.png#pic_center)
 
-资产选择器的前端组件代码如下所示。
+资产选择器的前端组件代码如下所示（Vue 3 Composition API）。
 
-```javascript
-<Button @click="assetModalVisible=true" :icon="icon">{{text}}</Button>
-<Drawer title="选择固定资产" closable v-model="assetModalVisible" width="800" draggable>
-    <Form ref="searchUserForm" :model="searchUserForm" inline :label-width="55">
-        <Form-item label="资产名称" prop="houseNumber">
-            <Input type="text" v-model="searchUserForm.houseNumber" clearable placeholder="请输入资产名称" style="width: 200px" />
-        </Form-item>
-        <Form-item style="margin-left:-35px;" class="br">
-            <Button @click="handleSearchUser" type="primary" icon="ios-search">搜索</Button>
-            <Button @click="handleResetUser">重置</Button>
-        </Form-item>
+```vue
+<script setup>
+import { ref } from 'vue'
+
+const assetModalVisible = ref(false)
+const icon = 'ios-add'
+const text = '选择资产'
+const searchUserForm = ref({ houseNumber: '', pageNumber: 1, pageSize: 10 })
+const userLoading = ref(false)
+const userColumns = ref([...])
+const userData = ref([])
+const totalUser = ref(0)
+
+const handleSearchUser = () => { /* ... */ }
+const handleResetUser = () => { /* ... */ }
+const changeSelect = (row) => { /* ... */ }
+const changeUserPage = (page) => { /* ... */ }
+const changeUserPageSize = (size) => { /* ... */ }
+</script>
+
+<template>
+  <Button @click="assetModalVisible=true" :icon="icon">{{ text }}</Button>
+  <Drawer title="选择固定资产" closable v-model="assetModalVisible" width="800" draggable>
+    <Form ref="searchUserFormRef" :model="searchUserForm" inline :label-width="55">
+      <Form-item label="资产名称" prop="houseNumber">
+        <Input type="text" v-model="searchUserForm.houseNumber" clearable placeholder="请输入资产名称" style="width: 200px" />
+      </Form-item>
+      <Form-item style="margin-left:-35px;" class="br">
+        <Button @click="handleSearchUser" type="primary" icon="ios-search">搜索</Button>
+        <Button @click="handleResetUser">重置</Button>
+      </Form-item>
     </Form>
     <Table :loading="userLoading" border :columns="userColumns" :data="userData" @on-row-click="changeSelect" style="margin: 2vh 0;"></Table>
     <Row type="flex" justify="end">
-        <Page :current="searchUserForm.pageNumber" :total="totalUser" :page-size="searchUserForm.pageSize" @on-change="changeUserPage" @on-page-size-change="changeUserPageSize" :page-size-opts="[10,20,50]" size="small" show-total show-elevator show-sizer transfer></Page>
+      <Page :current="searchUserForm.pageNumber" :total="totalUser" :page-size="searchUserForm.pageSize" @on-change="changeUserPage" @on-page-size-change="changeUserPageSize" :page-size-opts="[10,20,50]" size="small" show-total show-elevator show-sizer transfer></Page>
     </Row>
-</Drawer>
+  </Drawer>
+</template>
 ```
 
 用户只需输入入库数量，资产的型号、单价、总价都会自动回显、计算，简化入库人员的录入工作。
@@ -304,11 +403,11 @@ public Result<WarehouseOut> insert(WarehouseOut warehouseOut){
 
 ![输入图片说明](image/27.png#pic_center)
 
-用户可以查询到资产审核单，可以对资产审核单进行“审核通过”和“审核驳回”操作，审核通过后，资产类型的现有数量会随之减少，审核驳回后现有数量不会变化。用户也可以根据资产名称和领用人进行模拟搜索。
+用户可以查询到资产审核单，可以对资产审核单进行"审核通过"和"审核驳回"操作，审核通过后，资产类型的现有数量会随之减少，审核驳回后现有数量不会变化。用户也可以根据资产名称和领用人进行模拟搜索。
 
 资产出库审核的接口代码如下所示。
 
-````java
+```java
 @ApiOperation(value = "审核资产出库单")
 @RequestMapping(value = "/returnFx", method = RequestMethod.GET)
 public Result<Object> returnFx(@RequestParam String id,@RequestParam Integer message){
@@ -353,7 +452,7 @@ private boolean saveAssetNumber(WarehouseOut warehouseOut,Boolean saveFlag) {
 }
 ```
 
-基于Vue和SpringBoot的资产出入库管理系统还有四张静态图表，使用Antv图表进行开发，如下所示。
+基于 Vue 3 + Vite 和 SpringBoot 的资产出入库管理系统还有四张静态图表，使用 Antv G2Plot 进行开发，如下所示。
 
 ![输入图片说明](image/28.png#pic_center)
 
@@ -365,4 +464,4 @@ private boolean saveAssetNumber(WarehouseOut warehouseOut,Boolean saveFlag) {
 
 ## 项目总结
 
-本软件是基于Vue和SpringBoot的资产出入库管理系统，包含了系统基础模块、资产类型维护、资产入库、资产领用出库、资产出库审核这五个功能模块。
+本软件是基于 Vue 3 + Vite 和 SpringBoot 的资产出入库管理系统，包含了系统基础模块、资产类型维护、资产入库、资产领用出库、资产出库审核这五个功能模块。后端采用 Spring Security + JWT 实现角色权限体系，Redis 负责验证码、Token 黑名单和分布式锁；前端迁移至 Vue 3 Composition API，使用 Vite 作为构建工具，view-ui-plus 作为组件库，整体开发体验和构建性能相比旧的 Vue 2 + View UI + Vue CLI 方案有显著提升。

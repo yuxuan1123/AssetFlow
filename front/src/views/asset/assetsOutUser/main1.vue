@@ -37,7 +37,7 @@
         <!-- 表格层盒子 -->
         <Row>
             <!-- 根据后台数据生成的表格 -->
-            <Table :loading="loading" border stripe :height="height" :columns="columns" :data="data" ref="table" sortable="custom" @on-sort-change="changeSort" @on-selection-change="changeSelect"></Table>
+            <Table :loading="loading" border stripe :columns="columns" :data="data" ref="table" sortable="custom" @on-sort-change="changeSort" @on-selection-change="changeSelect"></Table>
         </Row>
         <!-- 分页栏 -->
         <Row type="flex" justify="end" class="page">
@@ -173,7 +173,7 @@ export default {
                         var that = this;
                         return h("div", [
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "primary",
                                         size: "small",
@@ -192,7 +192,7 @@ export default {
                                 "编辑"
                             ),
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "error",
                                         size: "small",

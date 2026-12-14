@@ -291,7 +291,7 @@ export default {
                     render: (h, params) => {
                         return h("div", [
                             h(
-                                "Tag", {
+                                window.__VUI__.Tag, {
                                     
                                         color: (params.row.status == 0 ? "green" : "red"),
                                         size: "medium"
@@ -317,7 +317,7 @@ export default {
                     render: (h, params) => {
                         return h("div", [
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "primary",
                                         size: "small",
@@ -336,7 +336,7 @@ export default {
                                 "编辑"
                             ),
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "error",
                                         size: "small",

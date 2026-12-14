@@ -1,81 +1,68 @@
 <template>
 <div class="login">
-    <Row justify="center" align="middle" @keydown.enter="submitLogin" style="height:100%">
-        <div class="loginUp">
-            <div class="loginLeft">
-                <img src="../assets/login/logo.png" alt="" srcset="">
-                <span class="line"></span>
-                <span class="title">资产出入库管理系统</span>
-            </div>
+    <!-- 左侧品牌区 -->
+    <section class="login-brand">
+        <div class="brand-top">
+            <img class="brand-mark" src="../assets/logo-min.png" alt="" />
+            <span class="brand-name">资产出入库管理系统</span>
         </div>
-        <div class="loginMiddle">
-            <div class="login-background">
-                <div class="loginBg"></div>
-                <div class="loginRight">
-                    <Row class="loginRow">
-                        <Tabs v-model="tabName" @on-click="changeTabName" class="loginTab">
-                            <TabPane label="账号密码登陆" name="userAndPassword">
-                                <Form ref="usernameLoginForm" :model="form" :rules="usernameLoginFormRules" class="form">
-                                    <FormItem prop="username" class="loginInput">
-                                        <Row>
-                                            <Input v-model="form.username" size="large" clearable placeholder="登陆账号" autocomplete="off">
-                                            <template #prefix><Icon class="iconfont icon-yonghu" style="line-height:50px" /></template>
-                                            </Input>
-                                        </Row>
-                                    </FormItem>
-                                    <FormItem prop="password">
-                                        <Input style="height:50px;line-height:50px" type="password" v-model="form.password" size="large" placeholder="请输入登陆密码" password autocomplete="off">
-                                        <template #prefix><Icon class="iconfont icon-mima1" style="line-height:50px" /></template>
-                                        </Input>
-                                    </FormItem>
-                                    <FormItem prop="imgCode">
-                                        <Row type="flex" justify="space-between" style="align-items: center;overflow: hidden;">
-                                            <Input v-model="form.imgCode" size="large" clearable placeholder="请输入验证码" :maxlength="10" class="input-verify" />
-                                            <div class="code-image" style="position:relative;font-size:12px;">
-                                                <Spin v-if="loadingCaptcha" fix></Spin>
-                                                <img :src="captchaImg" @click="getCaptchaImg" alt="验证码加载失败" style="width:110px;cursor:pointer;display:block" />
-                                            </div>
-                                        </Row>
-                                    </FormItem>
-                                </Form>
-                                <Row type="flex" justify="space-between" align="middle">
-                                    <Checkbox v-model="saveLogin" size="large">是否自动登陆</Checkbox>
-                                    <router-link to="/regist">
-                                        <a class="forget-pass">没有账号？点我注册</a>
-                                    </router-link>
-                                </Row>
-                                <Row>
-                                    <Button class="login-btn" type="primary" size="large" :loading="loading" @click="submitLogin" long>
-                                        <span v-if="!loading" style="letter-spacing:20px; font-weight:bold">登陆</span>
-                                        <span v-else>正在登陆...请稍后}</span>
-                                    </Button>
-                                </Row>
-                            </TabPane>
-                            <TabPane label="企业微信扫码" name="mobile">
-                                <div id="qywxsmqywxsm"></div>
-                            </TabPane>
-                        </Tabs>
+        <div class="brand-main">
+            <p class="eyebrow">ASSET STOCK MANAGEMENT</p>
+            <h1>资产有序，<br />管理有据。</h1>
+            <p class="brand-sub">入库、领用、审核与盘点，一套系统完成资产全生命周期管理。</p>
+            <div class="brand-rule"></div>
+            <p class="brand-meta">入库 · 领用 · 审核</p>
+        </div>
+        <div class="brand-foot">© 2026 - 至今 · 资产出入库管理系统</div>
+    </section>
 
-                    </Row>
-                    <p class="loginBottom">
-                        ART YOUR DREAM
-                    </p>
-                </div>
-            </div>
+    <!-- 右侧表单区 -->
+    <section class="login-panel">
+        <div class="form-card">
+            <h2>登录控制台</h2>
+            <p class="form-hint">使用账号密码或企业微信扫码登录</p>
+
+            <Tabs v-model="tabName" @on-click="changeTabName" class="login-tab">
+                <TabPane label="账号密码" name="userAndPassword">
+                    <Form ref="usernameLoginForm" :model="form" :rules="usernameLoginFormRules" class="login-form">
+                        <FormItem prop="username">
+                            <Input v-model="form.username" size="large" clearable placeholder="登录账号" autocomplete="off">
+                                <template #prefix><Icon type="md-person" /></template>
+                            </Input>
+                        </FormItem>
+                        <FormItem prop="password">
+                            <Input type="password" v-model="form.password" size="large" placeholder="登录密码" password autocomplete="off">
+                                <template #prefix><Icon type="md-lock" /></template>
+                            </Input>
+                        </FormItem>
+                        <FormItem prop="imgCode">
+                            <div class="captcha-row">
+                                <Input v-model="form.imgCode" size="large" clearable placeholder="图形验证码" :maxlength="10" />
+                                <div class="captcha-image">
+                                    <Spin v-if="loadingCaptcha" fix size="small"></Spin>
+                                    <img :src="captchaImg" @click="getCaptchaImg" alt="验证码" />
+                                </div>
+                            </div>
+                        </FormItem>
+                    </Form>
+                    <div class="form-row">
+                        <Checkbox v-model="saveLogin">自动登录</Checkbox>
+                        <router-link class="link" to="/regist">没有账号？立即注册</router-link>
+                    </div>
+                    <Button class="login-btn" type="primary" size="large" :loading="loading" @click="submitLogin" long>
+                        {{ loading ? '正在登录...' : '登 录' }}
+                    </Button>
+                </TabPane>
+                <TabPane label="企业微信扫码" name="mobile">
+                    <div v-if="tabName === 'mobile'" id="qywxsmqywxsm"></div>
+                </TabPane>
+            </Tabs>
         </div>
-        <div class="loginDown">
-            <p style="margin-top:10px">帮助 | 隐私 | 条款</p>
-            <p>
-                <span>Copyright © 2020 - 至今 XXX 版权所有</span>
-                <span style="display:inline-block; width:4px;height:6px"></span>
-                <a target="_blank" href="https://beian.miit.gov.cn" style="color:#848585">ICP备案 浙ICP备XXXXXXXX号</a>
-                <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=XXXXXXXXXXXXXX号">
-                    <img src="../assets/login/gonganlogo.png" style="margin-left:6px" />
-                    <p style="display:inline-block;color:#848585">浙公网安备 XXXXXXXXXXXXXX号</p>
-                </a>
-            </p>
-        </div>
-    </Row>
+        <p class="compliance">
+            <span>帮助</span><i></i><span>隐私</span><i></i><span>条款</span>
+            <em>浙ICP备XXXXXXXX号</em>
+        </p>
+    </section>
 </div>
 </template>
 
@@ -139,13 +126,15 @@ export default {
         },
         changeTabName(e) {
             if (e != "userAndPassword") {
-                window.WwLogin({
-                    "id": "qywxsmqywxsm",
-                    "appid": "wwf94bb44e76e308f8",
-                    "agentid": "1000002",
-                    "redirect_uri": "https://artskyhome.com:8080/%23/login",
-                    "state": "ZYH1314520",
-                    "href": "",
+                this.$nextTick(() => {
+                    window.WwLogin({
+                        "id": "qywxsmqywxsm",
+                        "appid": "wwf94bb44e76e308f8",
+                        "agentid": "1000002",
+                        "redirect_uri": "https://artskyhome.com:8080/%23/login",
+                        "state": "ZYH1314520",
+                        "href": "",
+                    });
                 });
             }
         },
@@ -209,249 +198,279 @@ export default {
 </script>
 
 <style lang="less">
-html,body{
-    background: #ffffff !important;
-    font-family: Microsoft YaHei;
-    font-weight: 400;;
-}
-a{   
-    font-family: Microsoft YaHei;
-   
-    color: #77C8C6;
-}
-input::-webkit-input-placeholder {
-	font-size: 14px;
-}
-.ivu-checkbox-wrapper.ivu-checkbox-large{
-    font-size: 14px;
-}
-a:hover{
-    font-family: Microsoft YaHei;
-    color: #77C8C6;
-}
 .login {
-    height: 100%;
-    background-color: #ffffff;
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: var(--bg);
 
-    .ivu-tabs-nav-container {
-        line-height: 2;
-        font-size: 17px;
-        box-sizing: border-box;
-        white-space: nowrap;
-        overflow: hidden;
+    /* ---------- 左：品牌 ---------- */
+    .login-brand {
         position: relative;
-        zoom: 1;
-    }
-    .loginUp{
-       width: 1200px;
-       min-height: 80px;
-       background-color:#ffffff;
-       margin: 0 auto;
-       overflow: hidden;
-    }
-    .loginLeft{
-        margin-top: 20px;
-        height: 50px;
-        display: flex;
-    }
-    .line{
-        display: inline-block;
-        width: 2px;
-        height: 25px;
-        background: url(../assets/login/line.png);
-        margin: 0px 10px;
-        margin-top: 15px;
-    }
-    .title{
-        line-height: 58px; 
-        font-size: 18px;
-        font-family: Microsoft YaHei;
-        font-weight: 500;
-        color: #999999;
-    }
-    .loginMiddle{
-        width: 100%;
-        height: 780px;
-        margin: 0 auto; 
-        background-color: #83c9c7;
-        overflow: hidden;
-        // background: linear-gradient(45deg, rgba(2, 173, 168, 0.17), rgba(0, 221, 215, 0.17)); 
-    }     
-    .login-background{
-        width: 1200px;
-        height: 780px;
-        margin: 0 auto;   
-        display: flex;
-        justify-content: space-between;
-    }
-    .loginBg{
-        width: 560px;
-        height: 684px;
-        margin-top: -20px;
-        background-image: url(../assets/login/star.png);
-        background-repeat: no-repeat;
-        background-position: left bottom;
-    }
-    .loginRight{
-        width: 450px;
-        height: 550px;
-        background-color: #ffffff;
-        border: 1px solid #E6E6E6;
-        box-shadow: 0px 2px 15px 1px rgba(0, 0, 0, 0.1);
-        border-radius: 5px;
-        margin-top: 115px;
-        position: relative;
-    }
-    .loginRow{
-        padding: 0px 30px;
-    }
-    .loginDown{
-        width: 1200px;
-        height: auto;
-        margin: 0 auto;
-        
-    }
-    .loginTab{
-        margin-top: 20px;
-    }
-    .ivu-tabs-tab{
-        color: #333333;     
-        font-size: 18px;
-        font-family: Microsoft YaHei;
-        font-weight: bold;
-    }
-    .ivu-tabs-nav .ivu-tabs-tab{
-        padding: 8px 42px;
-        margin-right: 0px;
-    }
-    .ivu-tabs-ink-bar{
-        height: 4px;
-        width: 86px !important;
-        border-radius: 2px;
-        margin: 0px 42px;
-        background-color: #83C9C7;
-    }
-    .ivu-tabs-nav .ivu-tabs-tab-active,.ivu-tabs-nav .ivu-tabs-tab:hover{
-        color: #333333;   
-    }
-    .loginInput{
-        font-size: 18px;    
-        font-family: Microsoft YaHei;
-        font-weight: bold;
-        color: #333333;
-    }
-
-    .ivu-tabs-bar{
-        border-bottom: 0px;
-    }
-    .login-btn{
-        width: 390px;
-        height: 50px;
-        background: radial-gradient(circle, #77C8C6, #50C7C4);
-        border: 2px solid #61C8C5;
-        box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.21);
-        border-radius: 4px;
-    }
-    .login .login-btn, .login .other-login{
-        margin-top: 40px;
-    }
-    .loginBottom{
-        width: 448px;
-        height: 60px;      
-        background: #f9f9f9;
-        border-radius: 0px 0px 5px 5px;
-        padding: 0px;
-        position: absolute;
-        bottom: 0px;  
-        font-size: 16px;
-        font-weight: bold;
-        color: #83C9C7;
-        text-align: center;
-        line-height: 60px;
-    }
-    .loginDown p{
-        text-align: center;       
-        font-size: 12px;
-        font-family: Microsoft YaHei;
-        color: #777777;
-        line-height: 22px;
-    }
-    .ivu-checkbox-checked .ivu-checkbox-inner{
-        background-color: #83c9c7;
-        border-color: #83c9c7;
-    }
-    .ivu-form-item{
-        margin-bottom: 24px;
-    }
-    .ivu-input-wrapper-large .ivu-input-icon{
-        line-height: 50px;
-    }
-    .loginInput input:nth-of-type(1){
-        height: 50px;  
-        font-size: 18px;
-        font-weight: bold;
-        font-family: Microsoft YaHei;
-        color: #333333;
-        line-height: 50px;
-    }
-    .ivu-input-large{
-        height: 50px;  
-        color:#CFCFCF;
-        line-height: 50px;
-    }
-    .ivu-input-large{
-        font-size: 14px;
-    }
-    .ivu-btn-large{
-        height: 50px;
-    }
-    .form {
-        padding-top: 2vh;
-
-        .input-verify {
-            width: 67%;
-        }
-    }
-
-    .code-image {
-        .ivu-spin-fix .ivu-spin-main {
-            height: 20px;
-        }
-    }
-
-    .forget-pass,
-    .other-way {
-        font-size: 14px;
-    }
-
-    .login-btn,
-    .other-login {
-        margin-top: 40px;
-    }
-
-    .icons {
-        display: flex;
-        align-items: center;
-    }
-
-    .other-icon {
-        cursor: pointer;
-        margin-left: 10px;
-        display: flex;
-        align-items: center;
-        color: rgba(0, 0, 0, .2);
-
-        :hover {
-            color: #2d8cf0;
-        }
-    }
-
-    .layout {
+        flex: 0 0 48%;
+        max-width: 720px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        width: 368px;
-        height: 100%;
+        padding: 48px 56px 40px;
+        background: radial-gradient(circle at 18% 12%, #fffdf7 0%, #f2efe6 52%, #eeeae0 100%);
+        border-right: 1px solid var(--line);
+        overflow: hidden;
+
+        &::after {
+            content: "";
+            position: absolute;
+            right: -120px;
+            bottom: -120px;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            border: 1px solid rgba(176, 141, 87, 0.22);
+        }
+    }
+
+    .brand-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .brand-mark {
+        height: 30px;
+        width: auto;
+    }
+
+    .brand-name {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+    }
+
+    .brand-main {
+        position: relative;
+        z-index: 1;
+        max-width: 440px;
+    }
+
+    .eyebrow {
+        margin: 0 0 22px;
+        font-size: 11px;
+        letter-spacing: 0.24em;
+        color: var(--gold-deep);
+    }
+
+    h1 {
+        margin: 0 0 20px;
+        font-size: 46px;
+        line-height: 1.28;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+    }
+
+    .brand-sub {
+        margin: 0;
+        max-width: 360px;
+        font-size: 14px;
+        line-height: 1.9;
+        color: var(--ink-2);
+    }
+
+    .brand-rule {
+        width: 56px;
+        height: 2px;
+        margin: 32px 0 18px;
+        background: var(--gold);
+    }
+
+    .brand-meta {
+        margin: 0;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        color: var(--ink-3);
+    }
+
+    .brand-foot {
+        position: relative;
+        z-index: 1;
+        font-size: 12px;
+        color: var(--ink-3);
+    }
+
+    /* ---------- 右：表单 ---------- */
+    .login-panel {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 24px 32px;
+    }
+
+    .form-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 40px 38px 34px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+    }
+
+    h2 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+    }
+
+    .form-hint {
+        margin: 0 0 22px;
+        font-size: 13px;
+        color: var(--ink-3);
+    }
+
+    .login-tab {
+        .ivu-tabs-nav-container {
+            font-size: 14px;
+        }
+
+        .ivu-tabs-nav .ivu-tabs-tab {
+            padding: 8px 0;
+            margin-right: 28px;
+        }
+
+        .ivu-tabs-ink-bar {
+            width: 28px !important;
+            height: 2px;
+        }
+
+        .ivu-tabs-bar {
+            margin-bottom: 24px;
+        }
+    }
+
+    .login-form {
+        .ivu-form-item {
+            margin-bottom: 18px;
+        }
+
+        .ivu-input-large {
+            height: 46px;
+            line-height: 46px;
+            font-size: 14px;
+        }
+
+        .ivu-input-prefix {
+            width: 36px;
+            line-height: 44px;
+        }
+
+        .ivu-input-prefix i {
+            font-size: 16px;
+            color: #b7b0a3;
+            line-height: 44px;
+        }
+    }
+
+    .captcha-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .ivu-input-wrapper {
+            flex: 1;
+        }
+    }
+
+    .captcha-image {
+        position: relative;
+        width: 108px;
+        height: 46px;
+        flex: 0 0 108px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--surface-2);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            cursor: pointer;
+            display: block;
+        }
+    }
+
+    .form-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 4px 0 22px;
+    }
+
+    .link {
+        font-size: 13px;
+        color: var(--gold-deep);
+    }
+
+    .login-btn {
+        width: 100%;
+        height: 48px;
+        font-size: 15px;
+        letter-spacing: 0.32em;
+        border-radius: 10px;
+        background: var(--gold);
+        border-color: var(--gold);
+        box-shadow: 0 10px 24px rgba(176, 141, 87, 0.24);
+
+        &:hover,
+        &:focus {
+            background: var(--gold-deep);
+            border-color: var(--gold-deep);
+        }
+    }
+
+    .compliance {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 26px;
+        font-size: 12px;
+        color: var(--ink-3);
+
+        i {
+            width: 1px;
+            height: 10px;
+            background: var(--line-strong);
+        }
+
+        em {
+            font-style: normal;
+            margin-left: 6px;
+            color: #bdb6a8;
+        }
+    }
+}
+
+@media (max-width: 960px) {
+    .login {
+        .login-brand {
+            display: none;
+        }
+
+        .login-panel {
+            padding: 32px 18px;
+        }
+
+        .form-card {
+            padding: 32px 24px;
+            box-shadow: none;
+        }
     }
 }
 </style>

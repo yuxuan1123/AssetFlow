@@ -99,7 +99,7 @@ export default {
                     width: 80,
                     align: "center",
                     render: (h, params) => {
-                        return h("Avatar", {
+                        return h(window.__VUI__.Avatar, {
                             
                                 src: params.row.avatar
                             
@@ -145,7 +145,7 @@ export default {
                     render: (h, params) => {
                         return h("div", [
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "info",
                                         size: "small"

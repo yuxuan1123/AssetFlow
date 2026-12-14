@@ -1,0 +1,973 @@
+/**
+ * 全局设计系统
+ * 白底 + 墨黑 + 暗金，统一 View UI Plus 的视觉语言
+ */
+
+:root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface-2: #fbfaf7;
+    --surface-3: #f4f1ea;
+    --ink: #171717;
+    --ink-2: #5f5b54;
+    --ink-3: #9a948a;
+    --line: #e8e4db;
+    --line-strong: #d8d2c5;
+    --gold: #b08d57;
+    --gold-deep: #96733f;
+    --gold-soft: #f3ecdf;
+    --danger: #a6473c;
+    --danger-soft: #f7ece9;
+    --radius-lg: 16px;
+    --radius: 10px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 2px rgba(23, 23, 23, 0.04);
+    --shadow: 0 1px 2px rgba(23, 23, 23, 0.04), 0 16px 40px rgba(23, 23, 23, 0.06);
+    --font-sans: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body,
+#app {
+    height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+::selection {
+    background: #e9dcc4;
+    color: #171717;
+}
+
+a {
+    color: var(--gold-deep);
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--gold);
+}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d9d3c6;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #c3bba9;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ---------- 按钮 ---------- */
+.ivu-btn {
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    box-shadow: none;
+    transition: all 0.18s ease;
+}
+
+.ivu-btn-small {
+    height: 32px;
+    padding: 0 13px;
+    font-size: 13px;
+}
+
+.ivu-btn-default {
+    color: var(--ink-2);
+    background: #fff;
+    border-color: var(--line-strong);
+}
+
+.ivu-btn-default:hover,
+.ivu-btn-default:focus {
+    color: var(--gold-deep);
+    background: #fff;
+    border-color: var(--gold);
+}
+
+.ivu-btn-primary {
+    color: #fff;
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.ivu-btn-primary:hover,
+.ivu-btn-primary:focus {
+    color: #fff;
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+}
+
+.ivu-btn-success {
+    color: #fff;
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.ivu-btn-success:hover,
+.ivu-btn-success:focus {
+    color: #fff;
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+}
+
+.ivu-btn-warning {
+    color: var(--ink-2);
+    background: #fff;
+    border-color: var(--line-strong);
+}
+
+.ivu-btn-warning:hover,
+.ivu-btn-warning:focus {
+    color: var(--gold-deep);
+    background: #fff;
+    border-color: var(--gold);
+}
+
+.ivu-btn-error {
+    color: var(--danger);
+    background: #fff;
+    border-color: #e7d5d2;
+}
+
+.ivu-btn-error:hover,
+.ivu-btn-error:focus {
+    color: #fff;
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+/* ghost 按钮：统一成轻描边 + 暗金悬停 */
+.ivu-btn-ghost {
+    background: transparent;
+}
+
+.ivu-btn-ghost.ivu-btn-primary {
+    color: var(--gold-deep);
+    background: #fff;
+    border-color: #decfb4;
+}
+
+.ivu-btn-ghost.ivu-btn-success {
+    color: var(--ink-2);
+    background: #fff;
+    border-color: var(--line-strong);
+}
+
+.ivu-btn-ghost.ivu-btn-warning {
+    color: var(--ink-2);
+    background: #fff;
+    border-color: var(--line-strong);
+}
+
+.ivu-btn-ghost.ivu-btn-error {
+    color: var(--danger);
+    background: #fff;
+    border-color: #e9d8d5;
+}
+
+.ivu-btn-ghost.ivu-btn-primary:hover,
+.ivu-btn-ghost.ivu-btn-primary:focus,
+.ivu-btn-ghost.ivu-btn-success:hover,
+.ivu-btn-ghost.ivu-btn-success:focus,
+.ivu-btn-ghost.ivu-btn-warning:hover,
+.ivu-btn-ghost.ivu-btn-warning:focus {
+    color: var(--gold-deep);
+    background: var(--gold-soft);
+    border-color: var(--gold);
+}
+
+.ivu-btn-ghost.ivu-btn-error:hover,
+.ivu-btn-ghost.ivu-btn-error:focus {
+    color: #fff;
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.ivu-btn-text {
+    color: var(--ink-2);
+}
+
+.ivu-btn-text:hover,
+.ivu-btn-text:focus {
+    color: var(--gold-deep);
+    background: transparent;
+}
+
+.ivu-btn-link {
+    color: var(--gold-deep);
+}
+
+/* ---------- 表单控件 ---------- */
+.ivu-input,
+.ivu-input-number,
+.ivu-select-selection,
+.ivu-select-input,
+.ivu-cascader .ivu-cascader-rel .ivu-input {
+    border-radius: var(--radius-sm);
+    border-color: var(--line);
+    color: var(--ink);
+    background: #fff;
+}
+
+.ivu-input:hover,
+.ivu-input-number:hover,
+.ivu-select-selection:hover,
+.ivu-cascader .ivu-cascader-rel .ivu-input:hover {
+    border-color: var(--line-strong);
+}
+
+.ivu-input:focus,
+.ivu-input-focus,
+.ivu-select-visible .ivu-select-selection,
+.ivu-cascader .ivu-cascader-rel .ivu-input:focus,
+.ivu-cascader-visible .ivu-cascader-rel .ivu-input {
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.12) !important;
+}
+
+.ivu-input::placeholder {
+    color: #b7b0a3;
+}
+
+.ivu-input[disabled],
+.ivu-select-disabled .ivu-select-selection {
+    background: var(--surface-3);
+    color: var(--ink-3);
+}
+
+.ivu-input-number-input {
+    color: var(--ink);
+}
+
+.ivu-form .ivu-form-item-label {
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.ivu-form-item-error-tip {
+    color: var(--danger);
+}
+
+.ivu-form-item-error .ivu-input,
+.ivu-form-item-error .ivu-select-selection {
+    border-color: var(--danger);
+}
+
+/* 下拉面板 */
+.ivu-select-dropdown,
+.ivu-dropdown-menu,
+.ivu-poptip-inner {
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    padding: 6px;
+    background: #fff;
+}
+
+.ivu-select-item,
+.ivu-dropdown-item {
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--ink-2);
+    transition: all 0.15s ease;
+}
+
+.ivu-select-item:hover,
+.ivu-dropdown-item:hover {
+    background: var(--gold-soft);
+    color: var(--ink);
+}
+
+.ivu-select-item-selected,
+.ivu-select-item-focus {
+    color: var(--gold-deep);
+    background: var(--gold-soft);
+    font-weight: 600;
+}
+
+.ivu-dropdown-item-divided {
+    border-top-color: var(--line);
+}
+
+.ivu-poptip-title {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.ivu-poptip-body {
+    padding: 12px 14px;
+}
+
+.ivu-poptip-arrow::after,
+.ivu-poptip-arrow::before {
+    border-color: transparent;
+}
+
+.ivu-tooltip-inner {
+    background: #232323;
+    border-radius: 6px;
+    font-size: 12px;
+    padding: 6px 10px;
+    box-shadow: none;
+}
+
+.ivu-tooltip-arrow {
+    display: none;
+}
+
+/* ---------- 卡片 ---------- */
+.ivu-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.ivu-card-bordered {
+    border: 1px solid var(--line);
+}
+
+.ivu-card-head {
+    border-bottom: 1px solid var(--line);
+}
+
+.ivu-card-head p,
+.ivu-card-head-inner {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.ivu-card-body {
+    padding: 22px;
+}
+
+/* ---------- 表格 ---------- */
+.ivu-table-wrapper {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ivu-table {
+    font-size: 13px;
+    color: var(--ink);
+    background: transparent;
+}
+
+.ivu-table th {
+    height: 46px;
+    background: var(--surface-2);
+    color: var(--ink-3);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--line);
+}
+
+.ivu-table td {
+    height: 52px;
+    border-bottom: 1px solid #f1eee7;
+    background: #fff;
+}
+
+.ivu-table-border th,
+.ivu-table-border td {
+    border-right: none;
+}
+
+.ivu-table-border::after,
+.ivu-table-border::before {
+    display: none;
+}
+
+.ivu-table-stripe .ivu-table-body tr:nth-child(2n) td,
+.ivu-table-stripe .ivu-table-fixed-body tr:nth-child(2n) td {
+    background: var(--surface-2);
+}
+
+.ivu-table-row-hover td,
+.ivu-table-row-hover .ivu-table-cell {
+    background: #f8f4ea !important;
+}
+
+.ivu-table-header thead tr th,
+.ivu-table-fixed-header thead tr th {
+    background: var(--surface-2);
+}
+
+.ivu-table-cell {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.ivu-table-sort i {
+    color: #c9c2b3;
+}
+
+.ivu-table-sort i.on {
+    color: var(--gold);
+}
+
+.ivu-table-tip {
+    color: var(--ink-3);
+    background: #fff;
+}
+
+/* ---------- 分页 ---------- */
+.ivu-page {
+    font-size: 13px;
+}
+
+.ivu-page-item,
+.ivu-page-prev,
+.ivu-page-next {
+    border-radius: var(--radius-sm);
+    border-color: var(--line);
+    background: #fff;
+    vertical-align: middle;
+}
+
+.ivu-page-item a {
+    color: var(--ink-2);
+}
+
+.ivu-page-item:hover,
+.ivu-page-prev:hover,
+.ivu-page-next:hover {
+    border-color: var(--gold);
+}
+
+.ivu-page-item:hover a {
+    color: var(--gold-deep);
+}
+
+.ivu-page-item-active,
+.ivu-page-item-active:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.ivu-page-item-active a,
+.ivu-page-item-active:hover a {
+    color: #fff;
+}
+
+.ivu-page-options-sizer .ivu-select-selection {
+    border-radius: var(--radius-sm);
+}
+
+/* ---------- 标签页 ---------- */
+.ivu-tabs-nav .ivu-tabs-tab {
+    color: var(--ink-3);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.18s ease;
+}
+
+.ivu-tabs-nav .ivu-tabs-tab:hover {
+    color: var(--ink);
+}
+
+.ivu-tabs-nav .ivu-tabs-tab-active,
+.ivu-tabs-nav .ivu-tabs-tab-active:hover {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.ivu-tabs-ink-bar {
+    background: var(--gold);
+    height: 3px;
+    border-radius: 3px;
+}
+
+.ivu-tabs-bar {
+    border-bottom-color: var(--line);
+}
+
+.ivu-tabs-card > .ivu-tabs-nav .ivu-tabs-tab {
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    background: transparent;
+    color: var(--ink-3);
+}
+
+.ivu-tabs-card > .ivu-tabs-nav .ivu-tabs-tab-active {
+    background: #fff;
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+.ivu-tabs-card > .ivu-tabs-nav .ivu-tabs-tab-active::before {
+    background: var(--gold);
+}
+
+/* ---------- 弹窗 / 抽屉 ---------- */
+.ivu-modal-content {
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 80px rgba(23, 23, 23, 0.18);
+    overflow: hidden;
+}
+
+.ivu-modal-header {
+    border-bottom: 1px solid var(--line);
+    padding: 20px 24px;
+}
+
+.ivu-modal-header-inner {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.ivu-modal-body {
+    padding: 24px;
+}
+
+.ivu-modal-footer {
+    border-top: 1px solid var(--line);
+    padding: 16px 24px;
+}
+
+.ivu-modal-mask {
+    background: rgba(23, 23, 23, 0.32);
+}
+
+.ivu-drawer-content {
+    background: #fff;
+}
+
+.ivu-drawer-header {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 22px;
+}
+
+.ivu-drawer-header-inner {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.ivu-drawer-body {
+    padding: 22px;
+}
+
+/* ---------- 树 ---------- */
+.ivu-tree ul li {
+    font-size: 13px;
+}
+
+.ivu-tree-title {
+    border-radius: 6px;
+    padding: 2px 8px;
+    color: var(--ink-2);
+}
+
+.ivu-tree-title:hover {
+    background: var(--surface-3);
+    color: var(--ink);
+}
+
+.ivu-tree-title-selected,
+.ivu-tree-title-selected:hover {
+    background: var(--gold-soft);
+    color: var(--gold-deep);
+    font-weight: 600;
+}
+
+.ivu-tree-arrow i {
+    color: #b7b0a3;
+}
+
+/* ---------- 选择 / 开关 / 标签 ---------- */
+.ivu-checkbox-checked .ivu-checkbox-inner {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.ivu-checkbox-focus {
+    box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.12);
+}
+
+.ivu-radio-checked .ivu-radio-inner {
+    border-color: var(--gold);
+}
+
+.ivu-radio-checked .ivu-radio-inner::after {
+    background: var(--gold);
+}
+
+.ivu-switch-checked {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.ivu-tag {
+    border-radius: 6px;
+    background: var(--surface-3);
+    border-color: transparent;
+    color: var(--ink-2);
+}
+
+.ivu-tag-primary,
+.ivu-tag-primary.ivu-tag-dot .ivu-tag-dot-inner {
+    background: var(--gold-soft);
+    border-color: transparent;
+    color: var(--gold-deep);
+}
+
+.ivu-tag-dot {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+}
+
+.ivu-tag-dot .ivu-tag-dot-inner {
+    background: var(--gold);
+}
+
+/* ---------- 提示 ---------- */
+.ivu-message-notice-content,
+.ivu-notice-notice {
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+.ivu-message-notice-content .ivu-icon {
+    color: var(--gold);
+}
+
+.ivu-alert {
+    border-radius: var(--radius-sm);
+}
+
+.ivu-alert-warning {
+    background: #fdf7ea;
+    border-color: #f0e2c6;
+    color: #8a6b32;
+}
+
+.ivu-alert-error {
+    background: var(--danger-soft);
+    border-color: #ecd6d2;
+    color: var(--danger);
+}
+
+.ivu-spin {
+    color: var(--gold);
+}
+
+.ivu-spin-dot {
+    background: var(--gold);
+}
+
+.ivu-progress-bg {
+    background: var(--gold);
+}
+
+/* ---------- 常见页面结构（搜索栏 / 表格卡片） ---------- */
+.single-page {
+    min-height: 100%;
+}
+
+.search .ivu-card-body {
+    padding: 20px 22px 12px;
+}
+
+.search .ivu-form-item {
+    margin-bottom: 14px;
+}
+
+.search .ivu-table-wrapper {
+    margin-top: 4px;
+}
+
+.search .page {
+    margin-top: 18px;
+}
+
+.search .operation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.search .select-count {
+    font-weight: 600;
+    color: var(--gold-deep);
+}
+
+.search .ivu-card {
+    margin-bottom: 18px;
+}
+
+.br button,
+.operation button {
+    margin-right: 8px;
+}
+
+.br button:last-child,
+.operation button:last-child {
+    margin-right: 0;
+}
+
+/* 详情 / 表单页里的卡片 */
+.ivu-card + .ivu-card {
+    margin-top: 18px;
+}
+
+/* 分割线 */
+.ivu-divider,
+.ivu-divider-horizontal {
+    border-top-color: var(--line);
+}
+
+/* 空状态文字 */
+.ivu-table-tip td {
+    color: var(--ink-3);
+}
+
+/* 表格中文字按钮（编辑/删除） */
+.ivu-table-wrapper td .ivu-btn-text {
+    padding: 0 6px;
+    height: 28px;
+    font-size: 13px;
+}
+
+.ivu-table-wrapper td .ivu-btn-text.ivu-btn-error {
+    color: var(--danger);
+    background: transparent;
+    border-color: transparent;
+}
+
+.ivu-table-wrapper td .ivu-btn-text.ivu-btn-error:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+/* 表格操作列：把描边按钮降级为文字操作，减少视觉噪音 */
+.ivu-table-wrapper td .ivu-btn-ghost {
+    height: 28px;
+    padding: 0 8px;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none;
+    font-weight: 500;
+}
+
+.ivu-table-wrapper td .ivu-btn-ghost.ivu-btn-primary {
+    color: var(--ink-2) !important;
+}
+
+.ivu-table-wrapper td .ivu-btn-ghost.ivu-btn-primary:hover {
+    color: var(--gold-deep) !important;
+    background: var(--gold-soft) !important;
+}
+
+.ivu-table-wrapper td .ivu-btn-ghost.ivu-btn-error {
+    color: var(--danger) !important;
+}
+
+.ivu-table-wrapper td .ivu-btn-ghost.ivu-btn-error:hover {
+    background: var(--danger-soft) !important;
+    color: var(--danger) !important;
+}
+
+/* 提高优先级，确保 ghost 按钮的暗金样式覆盖 View UI 默认蓝色 */
+.ivu-btn.ivu-btn-ghost.ivu-btn-primary,
+.ivu-btn.ivu-btn-primary.ivu-btn-ghost {
+    color: var(--gold-deep) !important;
+    background: #fff !important;
+    border-color: #decfb4 !important;
+}
+
+.ivu-btn.ivu-btn-ghost.ivu-btn-primary:hover,
+.ivu-btn.ivu-btn-primary.ivu-btn-ghost:hover,
+.ivu-btn.ivu-btn-ghost.ivu-btn-primary:focus,
+.ivu-btn.ivu-btn-primary.ivu-btn-ghost:focus {
+    color: var(--gold-deep) !important;
+    background: var(--gold-soft) !important;
+    border-color: var(--gold) !important;
+}
+
+.ivu-btn.ivu-btn-ghost.ivu-btn-success,
+.ivu-btn.ivu-btn-success.ivu-btn-ghost {
+    color: var(--ink-2) !important;
+    background: #fff !important;
+    border-color: var(--line-strong) !important;
+}
+
+.ivu-btn.ivu-btn-ghost.ivu-btn-success:hover,
+.ivu-btn.ivu-btn-success.ivu-btn-ghost:hover,
+.ivu-btn.ivu-btn-ghost.ivu-btn-success:focus,
+.ivu-btn.ivu-btn-success.ivu-btn-ghost:focus {
+    color: var(--gold-deep) !important;
+    background: var(--gold-soft) !important;
+    border-color: var(--gold) !important;
+}
+
+.ivu-btn.ivu-btn-ghost.ivu-btn-warning,
+.ivu-btn.ivu-btn-warning.ivu-btn-ghost {
+    color: var(--ink-2) !important;
+    background: #fff !important;
+    border-color: var(--line-strong) !important;
+}
+
+.ivu-btn.ivu-btn-ghost.ivu-btn-warning:hover,
+.ivu-btn.ivu-btn-warning.ivu-btn-ghost:hover,
+.ivu-btn.ivu-btn-ghost.ivu-btn-warning:focus,
+.ivu-btn.ivu-btn-warning.ivu-btn-ghost:focus {
+    color: var(--gold-deep) !important;
+    background: var(--gold-soft) !important;
+    border-color: var(--gold) !important;
+}
+
+.ivu-btn.ivu-btn-ghost.ivu-btn-error,
+.ivu-btn.ivu-btn-error.ivu-btn-ghost {
+    color: var(--danger) !important;
+    background: #fff !important;
+    border-color: #e9d8d5 !important;
+}
+
+.ivu-btn.ivu-btn-ghost.ivu-btn-error:hover,
+.ivu-btn.ivu-btn-error.ivu-btn-ghost:hover,
+.ivu-btn.ivu-btn-ghost.ivu-btn-error:focus,
+.ivu-btn.ivu-btn-error.ivu-btn-ghost:focus {
+    color: #fff !important;
+    background: var(--danger) !important;
+    border-color: var(--danger) !important;
+}
+
+/* 固定列的边框与阴影全部去掉，避免出现突兀的竖线 */
+.ivu-table-fixed-left,
+.ivu-table-fixed-right {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.ivu-table-fixed-left .ivu-table td,
+.ivu-table-fixed-left .ivu-table th,
+.ivu-table-fixed-right .ivu-table td,
+.ivu-table-fixed-right .ivu-table th {
+    border-right: none !important;
+    border-left: none !important;
+}
+
+.ivu-table-fixed-left::before,
+.ivu-table-fixed-right::before,
+.ivu-table-fixed-left::after,
+.ivu-table-fixed-right::after {
+    display: none !important;
+}
+
+/* 表格内操作按钮最终态：无边框文字按钮（放在全局 ghost 规则之后） */
+.ivu-table-wrapper td .ivu-btn.ivu-btn-ghost {
+    background: transparent !important;
+    border-color: transparent !important;
+    color: var(--ink-2) !important;
+    padding: 0 8px !important;
+    height: 28px;
+}
+
+.ivu-table-wrapper td .ivu-btn.ivu-btn-ghost:hover {
+    background: var(--gold-soft) !important;
+    border-color: transparent !important;
+    color: var(--gold-deep) !important;
+}
+
+.ivu-table-wrapper td .ivu-btn.ivu-btn-ghost.ivu-btn-error {
+    color: var(--danger) !important;
+}
+
+.ivu-table-wrapper td .ivu-btn.ivu-btn-ghost.ivu-btn-error:hover {
+    background: var(--danger-soft) !important;
+    color: var(--danger) !important;
+}
+
+/* 卡片式 Tabs 统一成简洁下划线样式 */
+.ivu-tabs-card .ivu-tabs-nav {
+    background: transparent;
+    border: none;
+}
+
+.ivu-tabs-card .ivu-tabs-nav .ivu-tabs-tab {
+    margin-right: 26px;
+    padding: 8px 0;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0;
+    color: var(--ink-3);
+    font-size: 14px;
+}
+
+.ivu-tabs-card .ivu-tabs-nav .ivu-tabs-tab-active {
+    background: transparent !important;
+    border: none !important;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.ivu-tabs-card .ivu-tabs-nav .ivu-tabs-tab::before,
+.ivu-tabs-card .ivu-tabs-nav .ivu-tabs-tab-active::before {
+    display: none !important;
+}
+
+.ivu-tabs-card .ivu-tabs-nav .ivu-tabs-ink-bar {
+    background: var(--gold);
+}
+
+/* info 类型按钮统一为暗金，消除默认蓝色 */
+.ivu-btn-info {
+    color: #fff;
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.ivu-btn-info:hover,
+.ivu-btn-info:focus {
+    color: #fff;
+    background: var(--gold-deep);
+    border-color: var(--gold-deep);
+}
+
+.ivu-btn.ivu-btn-ghost.ivu-btn-info,
+.ivu-btn.ivu-btn-info.ivu-btn-ghost {
+    color: var(--gold-deep) !important;
+    background: #fff !important;
+    border-color: #decfb4 !important;
+}
+
+.ivu-btn.ivu-btn-ghost.ivu-btn-info:hover,
+.ivu-btn.ivu-btn-info.ivu-btn-ghost:hover,
+.ivu-btn.ivu-btn-ghost.ivu-btn-info:focus,
+.ivu-btn.ivu-btn-info.ivu-btn-ghost:focus {
+    color: var(--gold-deep) !important;
+    background: var(--gold-soft) !important;
+    border-color: var(--gold) !important;
+}

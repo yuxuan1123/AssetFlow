@@ -19,7 +19,7 @@
             </Form>
         </Row>
         <Row>
-            <Table :loading="loading" border stripe :height="height" :columns="columns" :data="data" ref="table" sortable="custom" @on-sort-change="changeSort" @on-selection-change="changeSelect"></Table>
+            <Table :loading="loading" border stripe :columns="columns" :data="data" ref="table" sortable="custom" @on-sort-change="changeSort" @on-selection-change="changeSelect"></Table>
         </Row>
         <Row type="flex" justify="end" class="page">
             <Page :current="searchForm.pageNumber" :total="total" :page-size="searchForm.pageSize" @on-change="changePage" @on-page-size-change="changePageSize" :page-size-opts="[10, 20, 50]" size="small" show-total show-elevator show-sizer></Page>
@@ -154,7 +154,7 @@ export default {
                         var that = this;
                         return h("div", [
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "error",
                                         size: "small",

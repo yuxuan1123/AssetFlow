@@ -57,10 +57,10 @@ export default {
   },
   computed: {
     bgColor() {
-      return "#323232";
+      return "transparent";
     },
     shrinkIconColor() {
-      return this.theme == "dark" ? "#fff" : "#515a6e";
+      return this.theme == "dark" ? "#fff" : "#6b6357";
     }
   },
   methods: {

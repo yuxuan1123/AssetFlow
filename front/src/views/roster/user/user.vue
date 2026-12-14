@@ -41,7 +41,7 @@
             </transition>
         </Row>
         <Row>
-            <Table :loading="loading" border stripe :height="height" :columns="columns" :data="data" sortable="custom" @on-sort-change="changeSort" @on-selection-change="showSelect" ref="table" @on-row-click="rowClick" :row-class-name="rowClassName"></Table>
+            <Table :loading="loading" border stripe :columns="columns" :data="data" sortable="custom" @on-sort-change="changeSort" @on-selection-change="showSelect" ref="table" @on-row-click="rowClick" :row-class-name="rowClassName"></Table>
         </Row>
         <Row type="flex" justify="end" class="page">
             <Page :current="searchForm.pageNumber" :total="total" :page-size="searchForm.pageSize" @on-change="changePage" @on-page-size-change="changePageSize" :page-size-opts="[20,30,50]" size="small" show-total show-elevator show-sizer></Page>
@@ -55,7 +55,7 @@
             </Upload>
             <Button @click="clearImportData" icon="md-trash">清空数据</Button>
         </div>
-        <Table :columns="importColumns" border :height="height" :data="importTableData" ref="importTable"></Table>
+        <Table :columns="importColumns" border :data="importTableData" ref="importTable"></Table>
         <div class="drawer-footer">
             <div style="position:absolute;right:15px;display: inline-block">
                 <Button @click="importModalVisible=false">关闭</Button>
@@ -156,11 +156,24 @@ export default {
                     width: 80,
                     align: "center",
                     render: (h, params) => {
-                        return h("Avatar", {
-                            
-                                src: params.row.avatar
-                            
-                        });
+                        const name = params.row.nickname || params.row.username || "?";
+                        return h(
+                            "span", {
+                                style: {
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    width: "28px",
+                                    height: "28px",
+                                    borderRadius: "50%",
+                                    background: "#f3ecdf",
+                                    color: "#96733f",
+                                    fontWeight: "600",
+                                    fontSize: "12px"
+                                }
+                            },
+                            name.slice(0, 1)
+                        );
                     }
                 },
                 {
@@ -257,7 +270,7 @@ export default {
                     render: (h, params) => {
                         return h("div", [
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "primary",
                                         size: "small",
@@ -276,7 +289,7 @@ export default {
                                 "编辑"
                             ),
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "warning",
                                         size: "small",
@@ -295,7 +308,7 @@ export default {
                                 "重置密码"
                             ),
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         size: "small",
                                         ghost: true,
@@ -318,7 +331,7 @@ export default {
                                 (params.row.status == 0 ? "禁用" : "启用")
                             ),
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "error",
                                         size: "small",

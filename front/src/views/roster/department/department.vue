@@ -253,7 +253,7 @@ export default {
                     width: 80,
                     align: "center",
                     render: (h, params) => {
-                        return h("Avatar", {
+                        return h(window.__VUI__.Avatar, {
                             
                                 src: params.row.avatar
                             
@@ -292,7 +292,7 @@ export default {
                         if (params.row.type == 1) {
                             return h("div", [
                                 h(
-                                    "Tag", {
+                                    window.__VUI__.Tag, {
                                         
                                             color: "magenta",
                                             size: "medium"
@@ -304,7 +304,7 @@ export default {
                         } else {
                             return h("div", [
                                 h(
-                                    "Tag", {
+                                    window.__VUI__.Tag, {
                                         
                                             color: "blue",
                                             size: "default"
@@ -324,7 +324,7 @@ export default {
                     render: (h, params) => {
                         return h("div", [
                             h(
-                                "Tag", {
+                                window.__VUI__.Tag, {
                                     
                                         color: (params.row.status == 0 ? "green" : "red"),
                                         size: "medium"

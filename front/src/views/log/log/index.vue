@@ -120,7 +120,7 @@ export default {
                     render: (h, params) => {
                         return h("div", [
                             h(
-                                "Tag", {
+                                window.__VUI__.Tag, {
                                     
                                         color: "purple",
                                         size: "medium"
@@ -150,7 +150,7 @@ export default {
                     render: (h, params) => {
                         return h("div", [
                             h(
-                                "Tag", {
+                                window.__VUI__.Tag, {
                                     
                                         color: (params.row.costTime > 500 ? "red" : "green"),
                                         size: "medium"
@@ -172,7 +172,7 @@ export default {
                         if (params.row.requestType === "GET") {
                             return h("div", [
                                 h(
-                                    "Tag", {
+                                    window.__VUI__.Tag, {
                                         
                                             color: "magenta",
                                             size: "medium"
@@ -184,7 +184,7 @@ export default {
                         } else if (params.row.requestType === "POST") {
                             return h("div", [
                                 h(
-                                    "Tag", {
+                                    window.__VUI__.Tag, {
                                         
                                             color: "orange",
                                             size: "medium"

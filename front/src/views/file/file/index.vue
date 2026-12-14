@@ -279,7 +279,7 @@ export default {
                     render: (h, params) => {
                         return h("div", [
                             h(
-                                "Tag", {
+                                window.__VUI__.Tag, {
                                     
                                         color: (params.row.size > 1024 * 1024 * 5) ? "orange" : "green"
                                     
@@ -297,7 +297,7 @@ export default {
                     align: "center",
                     render: (h, params) => {
                         return h(
-                            "Tooltip", {
+                            window.__VUI__.Tooltip, {
                                 
                                     placement: "top",
                                     content: params.row.createBy
@@ -305,7 +305,7 @@ export default {
                             },
                             [
                                 h(
-                                    "Tag", {
+                                    window.__VUI__.Tag, {
                                         style: {
                                             "margin-right": "8px"
                                         },
@@ -335,7 +335,7 @@ export default {
                     render: (h, params) => {
                         return h("div", [
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "success",
                                         size: "small",
@@ -354,7 +354,7 @@ export default {
                                 "下载"
                             ),
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "warning",
                                         size: "small",
@@ -373,7 +373,7 @@ export default {
                                 "重命名"
                             ),
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "info",
                                         size: "small",
@@ -392,7 +392,7 @@ export default {
                                 "拷贝"
                             ),
                             h(
-                                "Button", {
+                                window.__VUI__.Button, {
                                     
                                         type: "error",
                                         size: "small",
