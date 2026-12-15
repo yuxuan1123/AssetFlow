@@ -1,14 +1,14 @@
 <template>
 <div
     class="seat-tile"
-    :class="[seat.status, { compact, 'is-shared': seat.type === 'shared', 'is-wall': seat.type === 'wall', 'is-hit': isHit }]"
+    :class="[seat.status, { compact: compact && !isZone, 'is-shared': seat.type === 'shared', 'is-wall': seat.type === 'wall', 'is-zone': isZone, 'is-hit': isHit }]"
     :style="{ '--owner-gap': `${ownerGap}px` }"
 >
     <div class="seat-head">
         <span class="seat-code">{{ seat.code }}</span>
     </div>
-    <div v-if="!compact && seat.type !== 'wall'" class="seat-foot">
-        <span class="seat-owner" :class="{ muted: !ownerLabel }">{{ ownerLabel || statusLabel }}</span>
+    <div v-if="showFoot" class="seat-foot">
+        <span class="seat-owner" :class="{ muted: !ownerLabel && !isZone }">{{ footLabel }}</span>
     </div>
 
     <NodeResizer
@@ -39,8 +39,12 @@ const props = defineProps({
 
 const seat = computed(() => props.data.seat);
 const statusLabel = computed(() => (SEAT_STATUS[seat.value.status] || {}).label || '');
+// 功能区：不是工位，用 occupant 存「功能区名称」，原样展示（不剥英文/数字）
+const isZone = computed(() => seat.value.type === 'zone');
 // 中英混排只显示中文，避免英文名挤爆格子
-const ownerLabel = computed(() => displayName(seat.value.occupant));
+const ownerLabel = computed(() =>
+    isZone.value ? seat.value.occupant || '' : displayName(seat.value.occupant)
+);
 
 // 由页面注入：网格尺寸、可拖拽范围与松手后的吸附逻辑
 const controls = inject('seatControls', null);
@@ -64,6 +68,12 @@ const tileHeight = computed(() => {
 
 // 高度不足 30px 放不下名字，只显示编号（2F 25–27.5px 小格；6F 40px 正常显示）
 const compact = computed(() => (tileHeight.value > 0 ? tileHeight.value < 30 : seat.value.rowSpan <= 1));
+
+// 功能区始终展示「编号 + 功能区名称」；普通座位矮格只显示编号，墙不显示名字
+const showFoot = computed(() => isZone.value || (!compact.value && seat.value.type !== 'wall'));
+const footLabel = computed(() =>
+    isZone.value ? ownerLabel.value || '功能区' : ownerLabel.value || statusLabel.value
+);
 
 // 编号与名字之间的间距：按格子净高自适应，矮格子不挤、高格子拉开
 // 2F 主力格 49.5px → 约 10px，6F 40px → 约 6px，25px 小格 → 2px
@@ -273,6 +283,30 @@ const handleResizeEnd = ({ params }) => {
 
 .seat-tile.is-wall.compact .seat-code {
     font-size: 10px;
+}
+
+/* 功能区：沿用 6F 会议室/洽谈室的斜纹卡片样式，展示编号 + 功能区名称 */
+.seat-tile.is-zone {
+    background: repeating-linear-gradient(135deg, #fbfaf7 0 6px, #f2eee5 6px 12px);
+    border-style: solid;
+    border-color: #e3ded3;
+    border-radius: 6px;
+    padding: 4px 6px;
+}
+
+.seat-tile.is-zone:hover {
+    border-color: var(--gold);
+}
+
+.seat-tile.is-zone .seat-code {
+    color: var(--ink-3);
+}
+
+.seat-tile.is-zone .seat-owner {
+    font-size: 10.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.06em;
+    line-height: 1.3;
 }
 
 /* 搜索命中：金色描边 + 外发光，压过状态底色 */

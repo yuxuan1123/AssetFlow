@@ -29,8 +29,12 @@ export const SEAT_TYPE = {
     standard: '标准工位',
     shared: '共享工位',
     meeting: '会议位',
-    wall: '墙'
+    wall: '墙',
+    zone: '功能区'
 };
+
+// 功能区：不是真实工位，用名称代替绑定人员，画布上按会议室/洽谈室样式展示
+export const isZoneSeat = (seat) => !!seat && seat.type === 'zone';
 
 // 后端楼层数据 → 画布模型
 export const buildFloors = (rows = []) =>

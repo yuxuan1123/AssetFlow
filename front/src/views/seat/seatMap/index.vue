@@ -20,7 +20,7 @@
                 v-model="searchText"
                 class="seat-search"
                 size="small"
-                placeholder="搜索编号 / 人名"
+                placeholder="搜索编号 / 人名 / 功能区"
                 clearable
                 @on-enter="focusFirstHit"
             >
@@ -74,10 +74,11 @@
         <aside v-if="selectedSeat" class="seat-side">
                 <div class="side-head">
                     <div>
-                        <div class="side-kicker">座位属性 · {{ activeFloor.name }}</div>
+                        <div class="side-kicker">{{ selectedSeat.type === 'zone' ? '功能区属性' : '座位属性' }} · {{ activeFloor.name }}</div>
                         <div class="side-title">{{ selectedSeat.code }}</div>
                     </div>
-                    <span class="status-pill" :class="selectedSeat.status">{{ statusLabel(selectedSeat.status) }}</span>
+                    <span v-if="selectedSeat.type === 'zone'" class="status-pill zone">功能区</span>
+                    <span v-else class="status-pill" :class="selectedSeat.status">{{ statusLabel(selectedSeat.status) }}</span>
                 </div>
 
                 <div class="field">
@@ -114,7 +115,7 @@
                     </Select>
                 </div>
 
-                <div class="field">
+                <div v-if="selectedSeat.type !== 'zone'" class="field">
                     <label>状态</label>
                     <div class="status-picker">
                         <button
@@ -131,9 +132,14 @@
                 </div>
 
                 <div class="field">
-                    <label>绑定人员</label>
+                    <label>{{ selectedSeat.type === 'zone' ? '功能区名称' : '绑定人员' }}</label>
                     <div class="owner-row">
-                        <Input v-model="selectedSeat.occupant" size="small" placeholder="未绑定" @on-blur="persistSeat(selectedSeat)" />
+                        <Input
+                            v-model="selectedSeat.occupant"
+                            size="small"
+                            :placeholder="selectedSeat.type === 'zone' ? '如 会议室 / 洽谈室' : '未绑定'"
+                            @on-blur="persistSeat(selectedSeat)"
+                        />
                         <Button size="small" @click="clearOwner">清空</Button>
                     </div>
                 </div>
@@ -327,7 +333,10 @@ const clearOwner = () => {
         return;
     }
     selectedSeat.value.occupant = '';
-    selectedSeat.value.status = 'free';
+    // 功能区名称清空不改变状态；普通座位清空人员后回到空闲
+    if (selectedSeat.value.type !== 'zone') {
+        selectedSeat.value.status = 'free';
+    }
     persistSeat(selectedSeat.value);
 };
 
@@ -571,7 +580,11 @@ const miniMapColor = (node) => {
     if (node.type === 'area') {
         return '#efe9dd';
     }
-    const status = node.data && node.data.seat ? node.data.seat.status : '';
+    const seat = node.data && node.data.seat;
+    if (seat && seat.type === 'zone') {
+        return '#efe9dd';
+    }
+    const status = seat ? seat.status : '';
     if (status === 'occupied') {
         return '#d9c19a';
     }
@@ -802,6 +815,12 @@ const onMiniMove = ({ x, y, zoom }) => {
     color: var(--danger);
     background: var(--danger-soft);
     border-color: #e9d8d5;
+}
+
+.status-pill.zone {
+    color: var(--ink-2);
+    background: repeating-linear-gradient(135deg, #fbfaf7 0 6px, #f2eee5 6px 12px);
+    border-color: #e3ded3;
 }
 
 .field {
