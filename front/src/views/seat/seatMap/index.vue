@@ -2,6 +2,7 @@
 <div class="seat-page">
     <div class="seat-head">
         <h2 class="seat-heading">座位表</h2>
+        <span v-if="readonly" class="readonly-badge">仅查看</span>
         <div class="head-tools">
             <div class="floor-switch">
                 <button
@@ -29,7 +30,7 @@
                 </template>
             </Input>
             <span v-if="searchText" class="search-hint">{{ hitSeats.length ? `命中 ${hitSeats.length}` : '无匹配' }}</span>
-            <Button size="small" type="primary" :disabled="!activeFloor" @click="addSeat">新增座位</Button>
+            <Button v-if="!readonly" size="small" type="primary" :disabled="!activeFloor" @click="addSeat">新增座位</Button>
             <Button size="small" class="reset-btn" @click="loadFloors">刷新</Button>
         </div>
     </div>
@@ -48,6 +49,7 @@
                 :delete-key-code="null"
                 :zoom-on-double-click="false"
                 :edges-updatable="false"
+                :nodes-draggable="!readonly"
                 class="seat-flow"
                 @node-click="onNodeClick"
                 @pane-click="onPaneClick"
@@ -81,6 +83,29 @@
                     <span v-else class="status-pill" :class="selectedSeat.status">{{ statusLabel(selectedSeat.status) }}</span>
                 </div>
 
+                <template v-if="readonly">
+                    <div class="side-meta readonly-meta">
+                        <div class="meta-row"><span>座位编号</span><b>{{ selectedSeat.code }}</b></div>
+                        <div class="meta-row"><span>座位类型</span><b>{{ typeLabel(selectedSeat.type) }}</b></div>
+                        <template v-if="selectedSeat.type === 'zone'">
+                            <div class="meta-row"><span>功能区名称</span><b>{{ selectedSeat.occupant || '未命名' }}</b></div>
+                        </template>
+                        <template v-else>
+                            <div class="meta-row"><span>状态</span><b>{{ statusLabel(selectedSeat.status) || '—' }}</b></div>
+                            <div class="meta-row"><span>绑定人员</span><b>{{ selectedSeat.occupant || '未绑定' }}</b></div>
+                        </template>
+                        <div class="meta-row"><span>网格位置</span><b>第 {{ selectedSeat.row + 1 }} 行 · 第 {{ selectedSeat.col + 1 }} 列</b></div>
+                        <div class="meta-row"><span>网格尺寸</span><b>rowSpan {{ selectedSeat.rowSpan }} × colSpan {{ selectedSeat.colSpan }}</b></div>
+                        <div class="meta-row"><span>占用格子</span><b>{{ selectedSeat.rowSpan * selectedSeat.colSpan }} 格</b></div>
+                    </div>
+
+                    <div class="side-note">
+                        <div class="note-title">只读模式</div>
+                        <p>本页面仅支持查看与搜索座位，不能修改座位属性或位置。如需调整请前往「座位表 → 楼层座位」。</p>
+                    </div>
+                </template>
+
+                <template v-else>
                 <div class="field">
                     <label>座位编号</label>
                     <Input v-model="selectedSeat.code" size="small" placeholder="如 A01" @on-blur="persistSeat(selectedSeat)" />
@@ -157,6 +182,7 @@
                     <div class="note-title">数据模型</div>
                     <p>floor → grid → seat。每个座位自带 rowSpan / colSpan，尺寸可以不一致；拖动后写回行列并吸附网格，不存像素坐标。</p>
                 </div>
+                </template>
         </aside>
     </div>
 
@@ -202,7 +228,12 @@ import {
     seatStyle
 } from './model';
 
-const flowId = 'seat-map';
+const props = defineProps({
+    // 只读模式：仅可查看 / 搜索 / 切换楼层，禁止拖动、缩放、新增、编辑、删除
+    readonly: { type: Boolean, default: false }
+});
+
+const flowId = props.readonly ? 'seat-map-view' : 'seat-map';
 const nodeTypes = markRaw({ seat: SeatNode, area: AreaNode });
 
 const floors = reactive([]);
@@ -229,7 +260,7 @@ const loadFloors = async () => {
     floors.splice(0, floors.length, ...buildFloors((res && res.result) || []));
     activeFloorId.value = floors.length ? floors[0].id : '';
     selectedNodeId.value = null;
-    nodes.value = activeFloor.value ? floorToNodes(activeFloor.value) : [];
+    nodes.value = activeFloor.value ? floorToNodes(activeFloor.value, props.readonly) : [];
     loading.value = false;
     fitCurrentFloor();
 };
@@ -253,6 +284,7 @@ const stats = computed(() =>
 );
 
 const statusLabel = (status) => (SEAT_STATUS[status] || {}).label || '';
+const typeLabel = (type) => SEAT_TYPE[type] || type || '';
 
 // ---------- 搜索：按编号或人名过滤，命中的座位在画布上高亮 ----------
 const searchText = ref('');
@@ -294,13 +326,13 @@ const switchFloor = (id) => {
     }
     activeFloorId.value = id;
     selectedNodeId.value = null;
-    nodes.value = floorToNodes(activeFloor.value);
+    nodes.value = floorToNodes(activeFloor.value, props.readonly);
     fitCurrentFloor();
 };
 
 // 换座位 / 改属性后写回数据库，失败要明确提示，避免看起来保存了其实没落库
 const persistSeat = async (seat) => {
-    if (!seat || !activeFloor.value) {
+    if (props.readonly || !seat || !activeFloor.value) {
         return;
     }
     const res = await updateSeatInfo({
@@ -321,7 +353,7 @@ const persistSeat = async (seat) => {
 };
 
 const changeStatus = (status) => {
-    if (!selectedSeat.value) {
+    if (props.readonly || !selectedSeat.value) {
         return;
     }
     selectedSeat.value.status = status;
@@ -329,7 +361,7 @@ const changeStatus = (status) => {
 };
 
 const clearOwner = () => {
-    if (!selectedSeat.value) {
+    if (props.readonly || !selectedSeat.value) {
         return;
     }
     selectedSeat.value.occupant = '';
@@ -351,7 +383,7 @@ const sizeKey = ref(0);
 // 调整座位占用的格子数：格子可自由缩放，但不能越界 / 压到别的座位或房间
 const resizeSeat = (field, value) => {
     const seat = selectedSeat.value;
-    if (!seat || value === null || value === undefined || value === '') {
+    if (props.readonly || !seat || value === null || value === undefined || value === '') {
         sizeKey.value += 1;
         return;
     }
@@ -406,6 +438,9 @@ const snapSeatNode = (seat) => {
 
 // 拖角缩放结束：像素尺寸换算回 rowSpan / colSpan 并按细分格吸附
 const onSeatResizeEnd = (seat, params) => {
+    if (props.readonly) {
+        return;
+    }
     const floor = activeFloor.value;
     const { row, col } = positionToCell(floor, params.x, params.y);
     const rowSpan = Math.max(1, Math.round((params.height + floor.inset * 2) / floor.cell.h));
@@ -437,6 +472,7 @@ const onSeatResizeEnd = (seat, params) => {
 
 // 座位节点通过 inject 拿到网格尺寸、可拖拽范围与松手回调
 provide('seatControls', {
+    readonly: computed(() => props.readonly),
     cell: computed(() => activeFloor.value.cell),
     inset: computed(() => activeFloor.value.inset),
     searchKey: computed(() => normalize(searchText.value)),
@@ -452,6 +488,9 @@ provide('seatControls', {
 
 // 拖拽结束：位置换算回行列并写回模型，模型里始终只有行列没有像素
 const onNodeDragStop = ({ node }) => {
+    if (props.readonly) {
+        return;
+    }
     const seat = node.data && node.data.seat;
     if (!seat) {
         return;
@@ -487,7 +526,7 @@ const onNodeDragStop = ({ node }) => {
 
 const addSeat = async () => {
     const floor = activeFloor.value;
-    if (!floor) {
+    if (props.readonly || !floor) {
         return;
     }
     const colSpan = baseColSpan(floor);
@@ -544,7 +583,7 @@ const addSeat = async () => {
 
 const removeSeat = () => {
     const seat = selectedSeat.value;
-    if (!seat) {
+    if (props.readonly || !seat) {
         return;
     }
     Modal.confirm({
@@ -627,6 +666,17 @@ const onMiniMove = ({ x, y, zoom }) => {
     font-weight: 600;
     letter-spacing: 0.01em;
     color: var(--ink);
+}
+
+.readonly-badge {
+    flex: none;
+    padding: 2px 9px;
+    border: 1px solid #e3ded3;
+    border-radius: 999px;
+    background: var(--surface-2, #f7f5f0);
+    font-size: 11.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
 }
 
 .head-tools {

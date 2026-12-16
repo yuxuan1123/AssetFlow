@@ -165,13 +165,13 @@ export const baseColSpan = (floor) => {
     return best ? Number(best) : 1;
 };
 
-export const buildSeatNode = (floor, seat, selected = false) => ({
+export const buildSeatNode = (floor, seat, selected = false, readonly = false) => ({
     id: seat.id,
     type: 'seat',
     position: cellToPosition(floor, seat.row, seat.col),
     style: seatStyle(floor, seat.rowSpan, seat.colSpan),
     data: { seat },
-    draggable: true,
+    draggable: !readonly,
     connectable: false,
     selectable: true,
     selected
@@ -180,8 +180,9 @@ export const buildSeatNode = (floor, seat, selected = false) => ({
 /**
  * 楼层 → Vue Flow 节点
  * 房间 / 功能区在下层，座位在上层；座位是平级节点，拖动后按行列重新吸附
+ * readonly=true 时座位节点不可拖动（只读查看模式）
  */
-export const floorToNodes = (floor) => {
+export const floorToNodes = (floor, readonly = false) => {
     const nodes = [];
 
     floor.areas.forEach((area) => {
@@ -201,7 +202,7 @@ export const floorToNodes = (floor) => {
     });
 
     floor.seats.forEach((seat) => {
-        nodes.push(buildSeatNode(floor, seat));
+        nodes.push(buildSeatNode(floor, seat, false, readonly));
     });
 
     return nodes;

@@ -1,7 +1,7 @@
 <template>
 <div
     class="seat-tile"
-    :class="[seat.status, { compact: compact && !isZone, 'is-shared': seat.type === 'shared', 'is-wall': seat.type === 'wall', 'is-zone': isZone, 'is-hit': isHit }]"
+    :class="[seat.status, { compact: compact && !isZone, 'is-shared': seat.type === 'shared', 'is-wall': seat.type === 'wall', 'is-zone': isZone, 'is-hit': isHit, 'is-readonly': readonly }]"
     :style="{ '--owner-gap': `${ownerGap}px` }"
 >
     <div class="seat-head">
@@ -12,7 +12,7 @@
     </div>
 
     <NodeResizer
-        v-if="id"
+        v-if="id && !readonly"
         :node-id="id"
         :is-visible="selected"
         :min-width="minWidth"
@@ -48,6 +48,7 @@ const ownerLabel = computed(() =>
 
 // 由页面注入：网格尺寸、可拖拽范围与松手后的吸附逻辑
 const controls = inject('seatControls', null);
+const readonly = computed(() => !!(controls && controls.readonly && controls.readonly.value));
 const limits = computed(() =>
     controls ? controls.limits(seat.value) : { maxWidth: undefined, maxHeight: undefined }
 );
@@ -126,6 +127,11 @@ const handleResizeEnd = ({ params }) => {
 
 .seat-tile:hover {
     border-color: var(--gold);
+}
+
+/* 只读模式：不可拖动，光标不再是抓手 */
+.seat-tile.is-readonly {
+    cursor: pointer;
 }
 
 .seat-tile.compact {
