@@ -15,7 +15,7 @@ import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
- * @author 郑为中
+ * @author 张宇恒
  */
 @Api(tags = "验证码接口")
 @RequestMapping("/zyh/common/captcha")

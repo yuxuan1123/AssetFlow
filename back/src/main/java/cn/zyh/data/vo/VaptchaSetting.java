@@ -6,7 +6,7 @@ import lombok.Data;
 import java.io.Serializable;
 
 /**
- * @author 郑为中
+ * @author 张宇恒
  */
 @Data
 public class VaptchaSetting implements Serializable{

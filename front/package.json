@@ -2,7 +2,7 @@
   "name": "asset-stock",
   "version": "1.0.0",
   "description": "资产出入库管理系统",
-  "author": "郑为中 <916077357@qq.com>",
+  "author": "张宇恒 <916077357@qq.com>",
   "private": true,
   "type": "module",
   "scripts": {

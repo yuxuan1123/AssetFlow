@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 基类服务层
- * @author 郑为中
+ * @author 张宇恒
  */
 @FunctionalInterface
 public interface ZyhBaseService<E, ID extends Serializable> {

@@ -4,7 +4,7 @@ import cn.zyh.basics.baseVo.Result;
 import io.swagger.annotations.ApiModelProperty;
 
 /**
- * @author 郑为中
+ * @author 张宇恒
  */
 public class ResultUtil<T> {
 

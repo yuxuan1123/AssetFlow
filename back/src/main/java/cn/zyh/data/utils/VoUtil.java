@@ -7,7 +7,7 @@ import io.swagger.annotations.ApiOperation;
 
 /**
  * 菜单转换VO类
- * @author 郑为中
+ * @author 张宇恒
  */
 public class VoUtil {
 

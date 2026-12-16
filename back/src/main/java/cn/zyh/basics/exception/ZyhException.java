@@ -5,7 +5,7 @@ import lombok.Data;
 
 /**
  * RuntimeException 异常处理类
- * @author 郑为中
+ * @author 张宇恒
  */
 @Data
 public class ZyhException extends RuntimeException {

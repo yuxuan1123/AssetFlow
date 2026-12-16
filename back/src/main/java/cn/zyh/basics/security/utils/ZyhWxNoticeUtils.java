@@ -12,7 +12,7 @@ import java.util.List;
 
 /**
  * 企微消息发送工具类
- * @author 郑为中
+ * @author 张宇恒
  */
 public class ZyhWxNoticeUtils {
 

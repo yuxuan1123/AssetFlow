@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * 根据账号/手机号查询用户所有信息
- * @author 郑为中
+ * @author 张宇恒
  */
 @Component
 public class UserDetailsServiceImpl implements UserDetailsService {

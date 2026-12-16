@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Param;
 
 /**
  * 出库管理数据处理层
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface WarehouseOutMapper extends BaseMapper<WarehouseOut> {
 }

@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 
 /**
- * @author 郑为中
+ * @author 张宇恒
  */
 @RestController
 @Api(tags = "资产入库单")

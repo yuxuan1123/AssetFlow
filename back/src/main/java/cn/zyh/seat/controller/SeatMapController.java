@@ -29,7 +29,7 @@ import java.util.List;
 
 /**
  * 座位表
- * @author 郑为中
+ * @author 张宇恒
  */
 @Slf4j
 @RestController

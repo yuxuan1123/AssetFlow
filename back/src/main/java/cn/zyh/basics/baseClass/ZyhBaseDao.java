@@ -8,7 +8,7 @@ import java.io.Serializable;
 
 /**
  * 基类数据链路层
- * @author 郑为中
+ * @author 张宇恒
  */
 @NoRepositoryBean
 public interface ZyhBaseDao<E, ID extends Serializable> extends JpaRepository<E, ID>, JpaSpecificationExecutor<E> {

@@ -19,7 +19,7 @@ import java.util.Objects;
 
 /**
  * 设置
- * @author 郑为中
+ * @author 张宇恒
  */
 @RestController
 @Api(tags = "设置接口")

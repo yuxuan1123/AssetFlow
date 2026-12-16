@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * 用户-角色关系 服务层实现
- * @author 郑为中
+ * @author 张宇恒
  */
 @Service
 public class IUserRoleServiceImpl extends ServiceImpl<UserRoleMapper, UserRole> implements IUserRoleService {

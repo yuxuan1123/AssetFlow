@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * 鉴权工具类
- * @author 郑为中
+ * @author 张宇恒
  */
 @Component
 public class SecurityUtil {

@@ -7,7 +7,7 @@ import java.util.concurrent.*;
 
 /**
  * 线程池配置
- * @author 郑为中
+ * @author 张宇恒
  */
 public class ThreadPoolUtil {
 

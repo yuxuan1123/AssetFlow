@@ -15,7 +15,7 @@ import java.util.Objects;
 
 /**
  * 权限过滤类
- * @author 郑为中
+ * @author 张宇恒
  */
 @Component
 public class MyAccessDecisionManager implements AccessDecisionManager {

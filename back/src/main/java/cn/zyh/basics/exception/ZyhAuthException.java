@@ -5,7 +5,7 @@ import org.springframework.security.authentication.InternalAuthenticationService
 
 /**
  * InternalAuthenticationServiceException 异常处理类
- * @author 郑为中
+ * @author 张宇恒
  */
 public class ZyhAuthException extends InternalAuthenticationServiceException {
 

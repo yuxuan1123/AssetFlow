@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  * MybatisPlus配置类
- * @author 郑为中
+ * @author 张宇恒
  */
 @Configuration
 @MapperScan({"cn.zyh.*.mapper", "cn.zyh.*.*.mapper"})

@@ -24,7 +24,7 @@ import java.util.Objects;
 
 /**
  * 数据字典值
- * @author 郑为中
+ * @author 张宇恒
  */
 @RestController
 @RequestMapping("/zyh/dictData")

@@ -9,7 +9,7 @@ import org.springframework.data.domain.Pageable;
 
 /**
  * 日志接口
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface LogService extends ZyhBaseService<Log,String> {
 

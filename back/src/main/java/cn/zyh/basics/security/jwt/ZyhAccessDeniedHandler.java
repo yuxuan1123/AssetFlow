@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 
 /**
  * 自定义权限拒绝
- * @author 郑为中
+ * @author 张宇恒
  */
 @Component
 public class ZyhAccessDeniedHandler implements AccessDeniedHandler {

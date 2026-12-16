@@ -11,7 +11,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * 拦截器配置
- * @author 郑为中
+ * @author 张宇恒
  */
 @Slf4j
 @Configuration

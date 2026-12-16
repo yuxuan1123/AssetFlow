@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 
 /**
  * 系统日志 服务层接口
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface ILogService extends IService<Log> {
 

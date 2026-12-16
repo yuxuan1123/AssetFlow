@@ -8,7 +8,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.InputStream;
 
 /**
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface FileManage {
 

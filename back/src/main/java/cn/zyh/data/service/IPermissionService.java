@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * 菜单 服务层接口
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface IPermissionService extends IService<Permission> {
 

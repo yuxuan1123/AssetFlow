@@ -19,7 +19,7 @@ import java.util.Objects;
 
 /**
  * 验证码过滤
- * @author 郑为中
+ * @author 张宇恒
  */
 @Configuration
 public class ImageValidateFilter extends OncePerRequestFilter {

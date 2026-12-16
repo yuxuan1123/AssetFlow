@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * @author 郑为中
+ * @author 张宇恒
  */
 @Data
 public class RedisInfo {

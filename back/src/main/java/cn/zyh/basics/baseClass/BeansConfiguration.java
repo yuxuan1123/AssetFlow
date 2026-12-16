@@ -14,7 +14,7 @@ import org.springframework.util.PathMatcher;
 
 /**
  * SpringBoot启动配置类
- * @author 郑为中
+ * @author 张宇恒
  */
 @Configuration
 @Slf4j

@@ -1,7 +1,7 @@
 package cn.zyh.basics.parameter;
 
 /**
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface SettingConstant {
 

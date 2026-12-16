@@ -14,7 +14,7 @@ import javax.persistence.Table;
 import java.math.BigDecimal;
 
 /**
- * @author 郑为中
+ * @author 张宇恒
  */
 @Data
 @Entity

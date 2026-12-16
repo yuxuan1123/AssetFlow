@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 
 /**
  * 座位楼层接口
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface ISeatFloorService extends IService<SeatFloor> {
 }

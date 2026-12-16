@@ -14,7 +14,7 @@ import java.util.List;
 
 /**
  * 基类控制器
- * @author 郑为中
+ * @author 张宇恒
  */
 public abstract class ZyhBaseController<E, ID extends Serializable> {
 

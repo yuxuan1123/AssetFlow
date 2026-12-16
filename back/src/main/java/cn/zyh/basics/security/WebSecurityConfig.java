@@ -25,7 +25,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 /**
  * SpringSecurity 配置
- * @author 郑为中
+ * @author 张宇恒
  */
 @Configuration
 @EnableGlobalMethodSecurity(prePostEnabled=true)

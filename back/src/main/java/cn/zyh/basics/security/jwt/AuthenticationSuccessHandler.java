@@ -30,7 +30,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * 登录成功处理类
- * @author 郑为中
+ * @author 张宇恒
  */
 @Slf4j
 @Component

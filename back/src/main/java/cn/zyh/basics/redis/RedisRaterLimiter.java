@@ -12,7 +12,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * 限流算法
- * @author 郑为中
+ * @author 张宇恒
  */
 @Slf4j
 @Component

@@ -21,7 +21,7 @@ import java.util.Objects;
 
 /**
  * 数据字典
- * @author 郑为中
+ * @author 张宇恒
  */
 @RestController
 @Api(tags = "字典管理接口")

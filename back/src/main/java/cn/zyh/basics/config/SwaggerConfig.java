@@ -31,7 +31,7 @@ import java.util.stream.Collectors;
 /**
  * Swagger 接口文档配置
  * 访问地址：http://localhost:8081/swagger-ui/index.html
- * @author 郑为中
+ * @author 张宇恒
  */
 @Configuration
 @EnableSwagger2

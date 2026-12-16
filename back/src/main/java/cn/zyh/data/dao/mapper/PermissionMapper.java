@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * 菜单 数据链路层接口
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface PermissionMapper extends BaseMapper<Permission> {
 

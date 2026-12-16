@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * 企业微信验证码
- * @author 郑为中
+ * @author 张宇恒
  */
 @RestController
 @Api(tags = "企微验证码")

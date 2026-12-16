@@ -23,7 +23,7 @@ import java.util.Date;
 
 /**
  * 基类实体Bean
- * @author 郑为中
+ * @author 张宇恒
  */
 @Data
 @AllArgsConstructor

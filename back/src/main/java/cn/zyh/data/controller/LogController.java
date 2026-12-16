@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 
 /**
  * 系统日志
- * @author 郑为中
+ * @author 张宇恒
  */
 @RestController
 @Api(tags = "日志管理接口")

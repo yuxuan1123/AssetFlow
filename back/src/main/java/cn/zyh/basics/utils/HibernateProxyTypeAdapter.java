@@ -14,7 +14,7 @@ import java.io.IOException;
 
 /**
  * 代理对象实例化类
- * @author 郑为中
+ * @author 张宇恒
  */
 public class HibernateProxyTypeAdapter extends TypeAdapter<HibernateProxy> {
 

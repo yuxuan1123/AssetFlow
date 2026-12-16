@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * 未登录返回
- * @author 郑为中
+ * @author 张宇恒
  */
 @RestController
 @RequestMapping("/zyh/common")

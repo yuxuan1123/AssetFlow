@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * 系统日志 服务层实现
- * @author 郑为中
+ * @author 张宇恒
  */
 @Service
 public class ILogServiceImpl extends ServiceImpl<LogMapper, Log> implements ILogService {

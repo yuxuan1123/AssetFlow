@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * 菜单 服务层实现
- * @author 郑为中
+ * @author 张宇恒
  */
 @Service
 public class IPermissionServiceImpl extends ServiceImpl<PermissionMapper, Permission> implements IPermissionService {

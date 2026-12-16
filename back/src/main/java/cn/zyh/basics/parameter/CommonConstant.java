@@ -4,7 +4,7 @@ import io.swagger.annotations.ApiModelProperty;
 
 /**
  * 系统基础常量
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface CommonConstant {
 

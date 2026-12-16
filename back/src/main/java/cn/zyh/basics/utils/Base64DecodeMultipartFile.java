@@ -10,7 +10,7 @@ import java.io.*;
 
 /**
  * base64转为multipartFile工具类
- * @author 郑为中
+ * @author 张宇恒
  */
 public class Base64DecodeMultipartFile implements MultipartFile {
 

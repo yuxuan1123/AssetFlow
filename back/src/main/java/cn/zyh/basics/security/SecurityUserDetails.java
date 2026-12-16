@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * @author 郑为中
+ * @author 张宇恒
  */
 public class SecurityUserDetails extends User implements UserDetails {
 

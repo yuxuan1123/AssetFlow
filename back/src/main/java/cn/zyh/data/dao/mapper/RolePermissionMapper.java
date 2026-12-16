@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 角色-菜单关系 数据链路层接口
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface RolePermissionMapper extends BaseMapper<RolePermission> {
 }

@@ -8,7 +8,7 @@ import org.springframework.integration.redis.util.RedisLockRegistry;
 
 /**
  * Redis锁工具类
- * @author 郑为中
+ * @author 张宇恒
  */
 @Configuration
 public class RedisLockConfig {

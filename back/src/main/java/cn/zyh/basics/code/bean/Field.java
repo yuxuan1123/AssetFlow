@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 
 /**
  * 实体类字段
- * @author 郑为中
+ * @author 张宇恒
  */
 @Data
 public class Field {

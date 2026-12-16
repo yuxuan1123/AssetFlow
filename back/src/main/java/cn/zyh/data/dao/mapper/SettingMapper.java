@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 设置 数据链路层接口
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface SettingMapper extends BaseMapper<Setting> {
 }

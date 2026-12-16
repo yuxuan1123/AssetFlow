@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * 角色-菜单关系 服务层实现
- * @author 郑为中
+ * @author 张宇恒
  */
 @Service
 public class IRolePermissionServiceImpl extends ServiceImpl<RolePermissionMapper, RolePermission> implements IRolePermissionService {

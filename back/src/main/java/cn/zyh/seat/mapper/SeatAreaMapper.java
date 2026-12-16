@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
 /**
  * 座位功能区数据处理层
- * @author 郑为中
+ * @author 张宇恒
  */
 public interface SeatAreaMapper extends BaseMapper<SeatArea> {
 }

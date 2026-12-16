@@ -2,7 +2,7 @@ package cn.zyh.basics.log;
 
 /**
  * 系统日志的类型
- * @author 郑为中
+ * @author 张宇恒
  */
 public enum LogType {
 
