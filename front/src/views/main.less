@@ -270,6 +270,8 @@
     right: 0;
     bottom: 0;
     overflow: auto;
+    /* 预留滚动条槽位，页面内容增减时内容区宽度不变，表格列宽不再反复重算 */
+    scrollbar-gutter: stable;
     padding: 24px 28px 40px;
     transition: left 0.24s ease;
 }

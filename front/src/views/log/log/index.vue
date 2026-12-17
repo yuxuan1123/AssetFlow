@@ -79,7 +79,7 @@
         </Row>
         <Row>
             <!-- 表格组件，根据后台数据生成表格 -->
-            <Table :loading="loading" border stripe size="small" :columns="columns" :height="tableHeight" :data="data" ref="table" sortable="custom" context-menu show-context-menu @on-contextmenu="handleContextMenu" @on-sort-change="changeSort" @on-selection-change="changeSelect" @on-row-click="rowClick" :row-class-name="rowClassNmae" @on-row-dblclick="lookContacts">
+            <Table :loading="loading" border stripe size="small" :columns="columns" :height="tableHeight" :data="data" ref="table" sortable="custom" context-menu show-context-menu @on-contextmenu="handleContextMenu" @on-sort-change="changeSort" @on-selection-change="changeSelect" @on-row-click="rowClick" :row-class-name="rowClassName" @on-row-dblclick="lookContacts">
                 <template #contextMenu>
                     <DropdownItem @click="openMessageModel" style="color: #ff9900">提示</DropdownItem>
                 </template>
@@ -330,9 +330,9 @@ export default {
             this.selectRow = row;
         },
         // 表格样式变化
-        rowClassNmae(row, index) {
+        rowClassName(row, index) {
             if (row.id == this.selectRow.id) {
-                return "rowClassNmaeColor";
+                return "rowClassNameColor";
             }
             return "";
         },
@@ -434,11 +434,5 @@ export default {
 .ivu-table-cell-with-expand {
     height: 38px !important;
     line-height: 38px !important;
-}
-
-.ivu-table .rowClassNmaeColor td {
-    background-color: #b0b3b6 !important;
-    color: #ffffff !important;
-    font-size: 12px;
 }
 </style>

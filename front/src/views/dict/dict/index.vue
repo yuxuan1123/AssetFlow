@@ -694,9 +694,4 @@ export default {
     height: 38px !important;
     line-height: 38px !important;
 }
-
-.ivu-table .rowClassNameColor td {
-    background-color: #b0b3b6 !important;
-    color: #ffffff !important;
-}
 </style>

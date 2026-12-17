@@ -366,6 +366,13 @@ a:hover {
 }
 
 /* ---------- 表格 ---------- */
+.ivu-row > .ivu-table-wrapper {
+    /* Row 是 flex 容器，表格作为 flex 项会按内容自适应宽度，
+       handleResize 每次再减 1px 会让宽度持续变小，这里固定为占满整行 */
+    width: 100%;
+    min-width: 0;
+}
+
 .ivu-table-wrapper {
     border: none;
     border-radius: 12px;
@@ -409,9 +416,29 @@ a:hover {
     background: var(--surface-2);
 }
 
-.ivu-table-row-hover td,
-.ivu-table-row-hover .ivu-table-cell {
+/* 背景只画在 td 上，让库自带的 0.2s 过渡作用在同一层，避免行与格颜色不同步 */
+.ivu-table-row-hover td {
     background: #f8f4ea !important;
+}
+
+/* 点击选中行：浅金底 + 深色文字，避免与悬浮色叠加后文字不可读 */
+.ivu-table .rowClassNameColor td,
+.ivu-table-stripe .ivu-table-body tr.rowClassNameColor td,
+.ivu-table-stripe .ivu-table-fixed-body tr.rowClassNameColor td,
+.ivu-table-stripe .ivu-table-body tr.rowClassNameColor:nth-child(2n) td,
+.ivu-table-stripe .ivu-table-fixed-body tr.rowClassNameColor:nth-child(2n) td {
+    background: var(--gold-soft) !important;
+    color: var(--ink) !important;
+}
+
+/* 选中行再悬浮：在选中底色上加深一档作为反馈 */
+.ivu-table .rowClassNameColor.ivu-table-row-hover td,
+.ivu-table-stripe .ivu-table-body tr.rowClassNameColor.ivu-table-row-hover td,
+.ivu-table-stripe .ivu-table-fixed-body tr.rowClassNameColor.ivu-table-row-hover td,
+.ivu-table-stripe .ivu-table-body tr.rowClassNameColor.ivu-table-row-hover:nth-child(2n) td,
+.ivu-table-stripe .ivu-table-fixed-body tr.rowClassNameColor.ivu-table-row-hover:nth-child(2n) td {
+    background: #efe6d3 !important;
+    color: var(--ink) !important;
 }
 
 .ivu-table-header thead tr th,

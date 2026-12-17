@@ -8,3 +8,5 @@
 /**/.idea
 # Vite 临时配置文件
 *.timestamp-*.mjs
+# Redis 持久化文件（本机运行产物，不入库）
+dump.rdb

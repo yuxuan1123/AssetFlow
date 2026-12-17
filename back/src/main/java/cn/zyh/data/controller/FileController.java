@@ -4,10 +4,8 @@ import cn.zyh.basics.exception.ZyhException;
 import cn.zyh.basics.log.LogType;
 import cn.zyh.basics.log.SystemLog;
 import cn.zyh.basics.utils.*;
-import cn.zyh.data.entity.Setting;
 import cn.zyh.data.entity.User;
 import cn.zyh.data.service.IFileService;
-import cn.zyh.data.service.ISettingService;
 import cn.zyh.data.service.IUserService;
 import cn.zyh.data.utils.ZyhFileUtils;
 import cn.zyh.data.utils.ZyhNullUtils;
@@ -15,7 +13,6 @@ import cn.zyh.basics.baseVo.PageVo;
 import cn.zyh.basics.baseVo.Result;
 import cn.zyh.data.entity.File;
 import cn.hutool.core.util.StrUtil;
-import cn.zyh.data.vo.OssSettingVo;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.annotations.Api;
@@ -46,6 +43,8 @@ import java.util.Objects;
 @Transactional
 public class FileController {
 
+    private static final String FILE_VIEW_URL = "/zyh/file/view/";
+
     @Autowired
     private ZyhFileUtils zyhFileUtils;
 
@@ -54,9 +53,6 @@ public class FileController {
 
     @Autowired
     private IFileService iFileService;
-
-    @Autowired
-    private ISettingService iSettingService;
 
     @PersistenceContext
     private EntityManager entityManager;
@@ -78,13 +74,12 @@ public class FileController {
         }
         IPage<File> fileList = iFileService.page(PageUtil.initMpPage(page),qw);
 
-        OssSettingVo os = getOssSetting();
         Map<String, String> map = new HashMap<>(16);
         for(File e : fileList.getRecords()) {
             if (e.getLocation() != null && Objects.equals(0,e.getLocation())) {
-                String url = os.getFileHttp() + os.getFileView() + "/";
+                // 同源相对路径，跟随当前访问域名与端口，避免写死IP导致换机器/部署后下载失效
                 entityManager.detach(e);
-                e.setUrl(url + e.getId());
+                e.setUrl(FILE_VIEW_URL + e.getId());
             }
             if (StrUtil.isNotBlank(e.getCreateBy())) {
                 if (!map.containsKey(e.getCreateBy())) {
@@ -170,6 +165,13 @@ public class FileController {
         if(selectFile == null){
             throw new ZyhException("文件不存在");
         }
+        // 先确认磁盘文件存在，再写下载响应头，避免声明了Content-Length却读不到文件导致请求一直挂起
+        if(!new java.io.File(selectFile.getUrl()).exists()){
+            httpServletResponse.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            httpServletResponse.setContentType("text/plain;charset=UTF-8");
+            httpServletResponse.getWriter().write("文件不存在或已丢失，请重新上传");
+            return;
+        }
         if(ZyhNullUtils.isNull(filename)){
             filename =  selectFile.getFKey();
         }
@@ -183,15 +185,5 @@ public class FileController {
             httpServletResponse.addHeader("Content-Range", "bytes " + 0 + "-" + (selectFile.getSize()-1) + "/" + selectFile.getSize());
         }
         zyhFileUtils.view(selectFile.getUrl(), httpServletResponse);
-    }
-
-    public OssSettingVo getOssSetting() {
-        Setting s1 = iSettingService.getById("FILE_VIEW");
-        Setting s2 = iSettingService.getById("FILE_HTTP");
-        Setting s3 = iSettingService.getById("FILE_PATH");
-        if(s1 == null || s1 == null || s1 == null) {
-            return null;
-        }
-        return new OssSettingVo(s1.getValue(),s2.getValue(),s3.getValue());
     }
 }

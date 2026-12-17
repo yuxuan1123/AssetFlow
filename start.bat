@@ -181,23 +181,25 @@ if "!MYSQL_OK!"=="0" (
 :: ------------------------------------------------------------
 echo.
 echo [3/5] 检测端口占用 (8080 / 8081)...
+set "BACK_RUNNING=0"
+set "FRONT_RUNNING=0"
 
 call :check_port 8080
 set "P8080=!PORT_STATE!"
 call :check_port 8081
 set "P8081=!PORT_STATE!"
 
-if "!P8080!"=="OPEN" (
-    echo   [错误] 端口 8080 已被占用，前端无法启动
-    echo          查看占用进程: netstat -ano ^| findstr :8080
-    goto :fail
-)
+:: 端口已被监听说明服务已在运行：跳过启动，不要中止脚本
+:: （旧版直接退出会导致后端没起来、页面全部 500）
 if "!P8081!"=="OPEN" (
-    echo   [错误] 端口 8081 已被占用，后端无法启动
-    echo          查看占用进程: netstat -ano ^| findstr :8081
-    goto :fail
+    set "BACK_RUNNING=1"
+    echo   [跳过] 8081 已在监听，后端已在运行，不再重复启动
 )
-echo   [OK] 8080 / 8081 均空闲
+if "!P8080!"=="OPEN" (
+    set "FRONT_RUNNING=1"
+    echo   [跳过] 8080 已在监听，前端已在运行，不再重复启动
+)
+if "!BACK_RUNNING!"=="0" if "!FRONT_RUNNING!"=="0" echo   [OK] 8080 / 8081 均空闲
 
 :: ------------------------------------------------------------
 :: 4. 前端依赖检查
@@ -231,6 +233,7 @@ set "PATH=!JAVA_HOME!\bin;!PATH!"
 if defined MAVEN_HOME set "PATH=!MAVEN_HOME!\bin;!PATH!"
 
 :: ---- 启动后端（新窗口）----
+if "!BACK_RUNNING!"=="1" goto :start_front
 echo   启动后端 SpringBoot (端口 8081)...
 start "asset-stock-backend" /d "%BACK_DIR%" cmd /k ""%MVN_EXE%" spring-boot:run"
 
@@ -251,6 +254,7 @@ echo   [OK] 后端已就绪 (用时 !WAIT! 秒)
 
 :start_front
 :: ---- 启动前端（新窗口）----
+if "!FRONT_RUNNING!"=="1" goto :done
 echo   启动前端 Vite (端口 8080)...
 start "asset-stock-frontend" /d "%FRONT_DIR%" cmd /k ""%NODE_EXE%" node_modules\vite\bin\vite.js"
 

