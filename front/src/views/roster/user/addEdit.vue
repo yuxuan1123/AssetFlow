@@ -79,7 +79,7 @@
             <Row :gutter="16">
                 <Col span="12">
                 <FormItem label="区县" prop="addressArray" style="width:100%">
-                    <al-cascader v-model="form.addressArray" @on-change="changeAddress" data-type="code" level="2" />
+                    <Cascader :data="areaData" v-model="form.addressArray" @on-change="changeAddress" transfer style="width:100%" />
                 </FormItem>
                 </Col>
             </Row>
@@ -103,6 +103,7 @@ import departmentTreeChoose from "@/views/template/department-tree-choose.vue";
 import uploadPicInput from "@/views/template/upload-pic-input.vue";
 import SetPassword from "@/views/template/set-password.vue";
 import dict from "@/views/template/dict.vue";
+import { areaCascaderData } from "@/libs/area";
 export default {
     name: "user",
     components: {
@@ -179,7 +180,8 @@ export default {
                     }
                 ]
             },
-            roleList: []
+            roleList: [],
+            areaData: areaCascaderData
         };
     },
     methods: {

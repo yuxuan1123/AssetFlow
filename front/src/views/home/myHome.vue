@@ -46,7 +46,7 @@
             <Row :gutter="16">
                 <Col :span="12">
                 <FormItem label="所在区县" prop="username">
-                    <al-cascader v-model="userForm.addressArray" :disabled="!editFlag" @on-change="changeAddress" data-type="code" level="2" style="width: 100%" />
+                    <Cascader :data="areaData" v-model="userForm.addressArray" :disabled="!editFlag" @on-change="changeAddress" transfer style="width: 100%" />
                 </FormItem>
                 </Col>
                 <Col :span="12">
@@ -104,6 +104,7 @@ import uploadPicThumb from "@/views/template/upload-pic-thumb.vue";
 import Cookies from "js-cookie";
 import dict from "@/views/template/dict.vue";
 import search from "./search.vue";
+import { areaCascaderData } from "@/libs/area";
 export default {
     components: {
         uploadPicThumb,
@@ -114,6 +115,7 @@ export default {
     data() {
         return {
             editFlag: false,
+            areaData: areaCascaderData,
             userForm: {
                 id: "",
                 avatar: "",

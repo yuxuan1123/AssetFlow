@@ -464,6 +464,18 @@ a:hover {
     background: #fff;
 }
 
+/* ---------- 级联选择 ---------- */
+/* 加高菜单区，避免下拉一次只能看到少量选项 */
+.ivu-cascader-menu {
+    height: 300px;
+}
+
+/* transfer 的下拉层默认被 max-height:200px 限制，菜单加高后盒体只会白到 200px，
+   超出部分没有背景（透出遮罩），这里取消高度限制 */
+.ivu-select-dropdown.ivu-cascader-transfer {
+    max-height: none;
+}
+
 /* ---------- 分页 ---------- */
 .ivu-page {
     font-size: 13px;
