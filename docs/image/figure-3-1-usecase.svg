@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880">
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+    .uc { fill: #fffdf9; stroke: #b08d47; stroke-width: 1.4; }
+    .link { stroke: #8a8a8a; stroke-width: 1.3; fill: none; }
+    .actor { stroke: #3a2f1f; stroke-width: 1.6; fill: none; }
+  </style>
+  <rect x="0" y="0" width="1440" height="880" fill="#ffffff"/>
+
+  <!-- 系统边界 -->
+  <rect x="260" y="60" width="880" height="760" rx="10" fill="#fffdf9" stroke="#b08d47" stroke-width="1.6"/>
+  <text x="700" y="92" font-size="15" font-weight="600" fill="#3a2f1f" text-anchor="middle">中小企业资产出入库管理系统</text>
+
+  <!-- 参与者与用例的关联线 -->
+  <g class="link" opacity="0.85">
+    <!-- 普通员工 -->
+    <line x1="168" y1="290" x2="320" y2="140"/>
+    <line x1="168" y1="290" x2="320" y2="260"/>
+    <line x1="168" y1="290" x2="320" y2="380"/>
+    <!-- 仓管员 -->
+    <line x1="168" y1="610" x2="320" y2="380"/>
+    <line x1="168" y1="610" x2="320" y2="500"/>
+    <line x1="168" y1="610" x2="320" y2="620"/>
+    <line x1="168" y1="610" x2="320" y2="740"/>
+    <!-- 超级管理员 -->
+    <line x1="1222" y1="432" x2="930" y2="140"/>
+    <line x1="1222" y1="432" x2="930" y2="240"/>
+    <line x1="1222" y1="432" x2="930" y2="340"/>
+    <line x1="1222" y1="432" x2="930" y2="440"/>
+    <line x1="1222" y1="432" x2="930" y2="540"/>
+    <line x1="1222" y1="432" x2="930" y2="640"/>
+  </g>
+
+  <!-- 左列用例：通用与资产 -->
+  <g>
+    <ellipse class="uc" cx="430" cy="140" rx="110" ry="28"/>
+    <text x="430" y="145" font-size="12.5" fill="#3a2f1f" text-anchor="middle">登录 / 注册</text>
+
+    <ellipse class="uc" cx="430" cy="260" rx="110" ry="28"/>
+    <text x="430" y="265" font-size="12.5" fill="#3a2f1f" text-anchor="middle">我的资产领用</text>
+
+    <ellipse class="uc" cx="430" cy="380" rx="110" ry="28"/>
+    <text x="430" y="385" font-size="12.5" fill="#3a2f1f" text-anchor="middle">资产领用出库</text>
+
+    <ellipse class="uc" cx="430" cy="500" rx="110" ry="28"/>
+    <text x="430" y="505" font-size="12.5" fill="#3a2f1f" text-anchor="middle">资产入库</text>
+
+    <ellipse class="uc" cx="430" cy="620" rx="110" ry="28"/>
+    <text x="430" y="625" font-size="12.5" fill="#3a2f1f" text-anchor="middle">资产出库审核</text>
+
+    <ellipse class="uc" cx="430" cy="740" rx="110" ry="28"/>
+    <text x="430" y="745" font-size="12.5" fill="#3a2f1f" text-anchor="middle">资产类型维护</text>
+  </g>
+
+  <!-- 右列用例：系统基础与可视化 -->
+  <g>
+    <ellipse class="uc" cx="820" cy="140" rx="110" ry="28"/>
+    <text x="820" y="145" font-size="12.5" fill="#3a2f1f" text-anchor="middle">用户管理</text>
+
+    <ellipse class="uc" cx="820" cy="240" rx="110" ry="28"/>
+    <text x="820" y="245" font-size="12.5" fill="#3a2f1f" text-anchor="middle">部门与角色管理</text>
+
+    <ellipse class="uc" cx="820" cy="340" rx="110" ry="28"/>
+    <text x="820" y="345" font-size="12.5" fill="#3a2f1f" text-anchor="middle">菜单与权限管理</text>
+
+    <ellipse class="uc" cx="820" cy="440" rx="110" ry="28"/>
+    <text x="820" y="445" font-size="12.5" fill="#3a2f1f" text-anchor="middle">字典 · 文件 · 日志</text>
+
+    <ellipse class="uc" cx="820" cy="540" rx="110" ry="28"/>
+    <text x="820" y="545" font-size="12.5" fill="#3a2f1f" text-anchor="middle">数据统计图表</text>
+
+    <ellipse class="uc" cx="820" cy="640" rx="110" ry="28"/>
+    <text x="820" y="645" font-size="12.5" fill="#3a2f1f" text-anchor="middle">办公座位表</text>
+  </g>
+
+  <!-- 参与者：普通员工 -->
+  <g>
+    <circle class="actor" cx="150" cy="252" r="12"/>
+    <line class="actor" x1="150" y1="264" x2="150" y2="298"/>
+    <line class="actor" x1="134" y1="276" x2="166" y2="276"/>
+    <line class="actor" x1="150" y1="298" x2="136" y2="320"/>
+    <line class="actor" x1="150" y1="298" x2="164" y2="320"/>
+    <text x="150" y="340" font-size="13" fill="#3a2f1f" text-anchor="middle">普通员工</text>
+  </g>
+
+  <!-- 参与者：仓管员 -->
+  <g>
+    <circle class="actor" cx="150" cy="572" r="12"/>
+    <line class="actor" x1="150" y1="584" x2="150" y2="618"/>
+    <line class="actor" x1="134" y1="596" x2="166" y2="596"/>
+    <line class="actor" x1="150" y1="618" x2="136" y2="640"/>
+    <line class="actor" x1="150" y1="618" x2="164" y2="640"/>
+    <text x="150" y="660" font-size="13" fill="#3a2f1f" text-anchor="middle">仓管员</text>
+  </g>
+
+  <!-- 参与者：超级管理员 -->
+  <g>
+    <circle class="actor" cx="1240" cy="412" r="12"/>
+    <line class="actor" x1="1240" y1="424" x2="1240" y2="458"/>
+    <line class="actor" x1="1224" y1="436" x2="1256" y2="436"/>
+    <line class="actor" x1="1240" y1="458" x2="1226" y2="480"/>
+    <line class="actor" x1="1240" y1="458" x2="1254" y2="480"/>
+    <text x="1240" y="500" font-size="13" fill="#3a2f1f" text-anchor="middle">超级管理员</text>
+  </g>
+
+  <text x="150" y="848" font-size="11.5" fill="#666666">注：三类角色均需登录后方可使用系统；超级管理员拥有全部模块权限，为避免连线交叉，图中只绘制其与系统基础类模块的关联。</text>
+</svg>

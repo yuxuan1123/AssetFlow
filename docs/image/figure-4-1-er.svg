@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="880" viewBox="0 0 1440 880">
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+  </style>
+  <rect x="0" y="0" width="1440" height="880" fill="#ffffff"/>
+
+  <!-- 实体之间的联系 -->
+  <g stroke="#8a8a8a" stroke-width="1.3" fill="none">
+    <line x1="230" y1="121" x2="300" y2="121"/>
+    <line x1="490" y1="141" x2="560" y2="141"/>
+    <line x1="750" y1="111" x2="820" y2="111"/>
+    <line x1="400" y1="610" x2="400" y2="492"/>
+    <polyline points="135,610 135,300 400,300 400,330"/>
+    <polyline points="990,455 1050,455 1050,411 1100,411"/>
+    <polyline points="990,510 1050,510 1050,661 1100,661"/>
+  </g>
+
+  <!-- 联系基数标签 -->
+  <g font-size="11" fill="#7a5c1e">
+    <rect x="240" y="105" width="28" height="15" fill="#ffffff"/>
+    <text x="242" y="116">1:N</text>
+    <rect x="500" y="125" width="28" height="15" fill="#ffffff"/>
+    <text x="502" y="136">M:N</text>
+    <rect x="760" y="95" width="28" height="15" fill="#ffffff"/>
+    <text x="762" y="106">M:N</text>
+    <rect x="196" y="285" width="28" height="15" fill="#ffffff"/>
+    <text x="198" y="296">1:N</text>
+    <rect x="406" y="545" width="28" height="15" fill="#ffffff"/>
+    <text x="408" y="556">1:N</text>
+    <rect x="1056" y="395" width="28" height="15" fill="#ffffff"/>
+    <text x="1058" y="406">1:N</text>
+    <rect x="1056" y="645" width="28" height="15" fill="#ffffff"/>
+    <text x="1058" y="656">1:N</text>
+  </g>
+
+  <!-- a_department -->
+  <g>
+    <rect x="40" y="60" width="190" height="122" rx="6" fill="#ffffff" stroke="#b08d47" stroke-width="1.4"/>
+    <path d="M40,66 Q40,60 46,60 H224 Q230,60 230,66 V90 H40 Z" fill="#f6efe3"/>
+    <text x="52" y="80" font-size="13" font-weight="600" fill="#3a2f1f">a_department</text>
+    <text x="52" y="106" font-size="11.5" font-weight="600" fill="#444444">id</text>
+    <text x="52" y="126" font-size="11.5" fill="#444444">name</text>
+    <text x="52" y="146" font-size="11.5" fill="#444444">parent_id</text>
+    <text x="52" y="166" font-size="11.5" fill="#444444">sort_index</text>
+  </g>
+
+  <!-- a_user -->
+  <g>
+    <rect x="300" y="60" width="190" height="162" rx="6" fill="#ffffff" stroke="#b08d47" stroke-width="1.4"/>
+    <path d="M300,66 Q300,60 306,60 H484 Q490,60 490,66 V90 H300 Z" fill="#f6efe3"/>
+    <text x="312" y="80" font-size="13" font-weight="600" fill="#3a2f1f">a_user</text>
+    <text x="312" y="106" font-size="11.5" font-weight="600" fill="#444444">id</text>
+    <text x="312" y="126" font-size="11.5" fill="#444444">username</text>
+    <text x="312" y="146" font-size="11.5" fill="#444444">password</text>
+    <text x="312" y="166" font-size="11.5" fill="#444444">nickname</text>
+    <text x="312" y="186" font-size="11.5" fill="#444444">mobile</text>
+    <text x="312" y="206" font-size="11.5" fill="#444444">department_id</text>
+  </g>
+
+  <!-- a_role -->
+  <g>
+    <rect x="560" y="60" width="190" height="102" rx="6" fill="#ffffff" stroke="#b08d47" stroke-width="1.4"/>
+    <path d="M560,66 Q560,60 566,60 H744 Q750,60 750,66 V90 H560 Z" fill="#f6efe3"/>
+    <text x="572" y="80" font-size="13" font-weight="600" fill="#3a2f1f">a_role</text>
+    <text x="572" y="106" font-size="11.5" font-weight="600" fill="#444444">id</text>
+    <text x="572" y="126" font-size="11.5" fill="#444444">name</text>
+    <text x="572" y="146" font-size="11.5" fill="#444444">data_type</text>
+  </g>
+
+  <!-- a_permission -->
+  <g>
+    <rect x="820" y="60" width="210" height="142" rx="6" fill="#ffffff" stroke="#b08d47" stroke-width="1.4"/>
+    <path d="M820,66 Q820,60 826,60 H1024 Q1030,60 1030,66 V90 H820 Z" fill="#f6efe3"/>
+    <text x="832" y="80" font-size="13" font-weight="600" fill="#3a2f1f">a_permission</text>
+    <text x="832" y="106" font-size="11.5" font-weight="600" fill="#444444">id</text>
+    <text x="832" y="126" font-size="11.5" fill="#444444">name</text>
+    <text x="832" y="146" font-size="11.5" fill="#444444">parent_id</text>
+    <text x="832" y="166" font-size="11.5" fill="#444444">path</text>
+    <text x="832" y="186" font-size="11.5" fill="#444444">sort_order</text>
+  </g>
+
+  <!-- a_assets_type -->
+  <g>
+    <rect x="300" y="330" width="200" height="162" rx="6" fill="#ffffff" stroke="#b08d47" stroke-width="1.4"/>
+    <path d="M300,336 Q300,330 306,330 H494 Q500,330 500,336 V360 H300 Z" fill="#f6efe3"/>
+    <text x="312" y="350" font-size="13" font-weight="600" fill="#3a2f1f">a_assets_type</text>
+    <text x="312" y="376" font-size="11.5" font-weight="600" fill="#444444">id</text>
+    <text x="312" y="396" font-size="11.5" fill="#444444">asset_name</text>
+    <text x="312" y="416" font-size="11.5" fill="#444444">nature</text>
+    <text x="312" y="436" font-size="11.5" fill="#444444">number</text>
+    <text x="312" y="456" font-size="11.5" fill="#444444">existing_number</text>
+    <text x="312" y="476" font-size="11.5" fill="#444444">unit_price</text>
+  </g>
+
+  <!-- a_assets_in -->
+  <g>
+    <rect x="40" y="610" width="190" height="142" rx="6" fill="#ffffff" stroke="#b08d47" stroke-width="1.4"/>
+    <path d="M40,616 Q40,610 46,610 H224 Q230,610 230,616 V640 H40 Z" fill="#f6efe3"/>
+    <text x="52" y="630" font-size="13" font-weight="600" fill="#3a2f1f">a_assets_in</text>
+    <text x="52" y="656" font-size="11.5" font-weight="600" fill="#444444">id</text>
+    <text x="52" y="676" font-size="11.5" fill="#444444">asset_id</text>
+    <text x="52" y="696" font-size="11.5" fill="#444444">invoice</text>
+    <text x="52" y="716" font-size="11.5" fill="#444444">number</text>
+    <text x="52" y="736" font-size="11.5" fill="#444444">unit_price</text>
+  </g>
+
+  <!-- a_assets_out -->
+  <g>
+    <rect x="300" y="610" width="200" height="162" rx="6" fill="#ffffff" stroke="#b08d47" stroke-width="1.4"/>
+    <path d="M300,616 Q300,610 306,610 H494 Q500,610 500,616 V640 H300 Z" fill="#f6efe3"/>
+    <text x="312" y="630" font-size="13" font-weight="600" fill="#3a2f1f">a_assets_out</text>
+    <text x="312" y="656" font-size="11.5" font-weight="600" fill="#444444">id</text>
+    <text x="312" y="676" font-size="11.5" fill="#444444">asset_id</text>
+    <text x="312" y="696" font-size="11.5" fill="#444444">recipients_id</text>
+    <text x="312" y="716" font-size="11.5" fill="#444444">number</text>
+    <text x="312" y="736" font-size="11.5" fill="#444444">audit_status</text>
+    <text x="312" y="756" font-size="11.5" fill="#444444">audit_time</text>
+  </g>
+
+  <!-- a_seat_floor -->
+  <g>
+    <rect x="790" y="420" width="200" height="122" rx="6" fill="#ffffff" stroke="#b08d47" stroke-width="1.4"/>
+    <path d="M790,426 Q790,420 796,420 H984 Q990,420 990,426 V450 H790 Z" fill="#f6efe3"/>
+    <text x="802" y="440" font-size="13" font-weight="600" fill="#3a2f1f">a_seat_floor</text>
+    <text x="802" y="466" font-size="11.5" font-weight="600" fill="#444444">id</text>
+    <text x="802" y="486" font-size="11.5" fill="#444444">name</text>
+    <text x="802" y="506" font-size="11.5" fill="#444444">grid_rows</text>
+    <text x="802" y="526" font-size="11.5" fill="#444444">grid_cols</text>
+  </g>
+
+  <!-- a_seat_area -->
+  <g>
+    <rect x="1100" y="340" width="210" height="142" rx="6" fill="#ffffff" stroke="#b08d47" stroke-width="1.4"/>
+    <path d="M1100,346 Q1100,340 1106,340 H1304 Q1310,340 1310,346 V370 H1100 Z" fill="#f6efe3"/>
+    <text x="1112" y="360" font-size="13" font-weight="600" fill="#3a2f1f">a_seat_area</text>
+    <text x="1112" y="386" font-size="11.5" font-weight="600" fill="#444444">id</text>
+    <text x="1112" y="406" font-size="11.5" fill="#444444">floor_id</text>
+    <text x="1112" y="426" font-size="11.5" fill="#444444">label</text>
+    <text x="1112" y="446" font-size="11.5" fill="#444444">row_index</text>
+    <text x="1112" y="466" font-size="11.5" fill="#444444">col_index</text>
+  </g>
+
+  <!-- a_seat -->
+  <g>
+    <rect x="1100" y="580" width="210" height="162" rx="6" fill="#ffffff" stroke="#b08d47" stroke-width="1.4"/>
+    <path d="M1100,586 Q1100,580 1106,580 H1304 Q1310,580 1310,586 V610 H1100 Z" fill="#f6efe3"/>
+    <text x="1112" y="604" font-size="13" font-weight="600" fill="#3a2f1f">a_seat</text>
+    <text x="1112" y="630" font-size="11.5" font-weight="600" fill="#444444">id</text>
+    <text x="1112" y="650" font-size="11.5" fill="#444444">floor_id</text>
+    <text x="1112" y="670" font-size="11.5" fill="#444444">code</text>
+    <text x="1112" y="690" font-size="11.5" fill="#444444">row_index</text>
+    <text x="1112" y="710" font-size="11.5" fill="#444444">col_index</text>
+    <text x="1112" y="730" font-size="11.5" fill="#444444">status</text>
+  </g>
+
+  <!-- 支撑表说明 -->
+  <rect x="40" y="800" width="520" height="54" rx="6" fill="#fcfaf5" stroke="#b08d47" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="56" y="824" font-size="11.5" fill="#5a4a2f">系统支撑表（图中略）：a_dict、a_dict_data、a_file、a_log、a_setting</text>
+  <text x="56" y="844" font-size="11.5" fill="#5a4a2f">用户与角色的多对多联系经 a_user_role 关联表实现，角色与菜单经 a_role_permission 关联表实现</text>
+
+  <text x="700" y="832" font-size="11.5" fill="#666666">1:N 一对多　　M:N 多对多</text>
+</svg>

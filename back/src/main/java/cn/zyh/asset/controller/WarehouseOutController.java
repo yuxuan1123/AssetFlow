@@ -120,11 +120,14 @@ public class WarehouseOutController {
     public Result<Object> delByIds(@RequestParam String[] ids){
         for(String id : ids){
             WarehouseOut warehouseOut = iWarehouseOutService.getById(id);
-            if(warehouseOut != null){
+            // 只有审核通过的出库单在审核时扣减过库存，删除时才需要把数量回补，未审核/已驳回的单据从未扣减
+            if(warehouseOut != null && Objects.equals(1, warehouseOut.getAuditStatus())){
                 AssetsType assetsType = iAssetsTypeService.getById(warehouseOut.getAssetId());
-                // 出库单删除之后的库存 = 现有库存 + 出库单的资产数量
-                assetsType.setExistingNumber(assetsType.getExistingNumber().add(warehouseOut.getNumber()));
-                iAssetsTypeService.saveOrUpdate(assetsType);
+                if(assetsType != null) {
+                    // 出库单删除之后的库存 = 现有库存 + 出库单的资产数量
+                    assetsType.setExistingNumber(assetsType.getExistingNumber().add(warehouseOut.getNumber()));
+                    iAssetsTypeService.saveOrUpdate(assetsType);
+                }
             }
             iWarehouseOutService.removeById(id);
         }
@@ -137,6 +140,9 @@ public class WarehouseOutController {
         WarehouseOut wo = iWarehouseOutService.getById(id);
         if(wo == null) {
             return ResultUtil.error("出库单不存在");
+        }
+        if(!Objects.equals(0, wo.getAuditStatus())) {
+            return ResultUtil.error("该出库单已审核,请勿重复审核!");
         }
         if(Objects.equals(1,message)) {
             boolean saveFlag = saveAssetNumber(wo,true);
